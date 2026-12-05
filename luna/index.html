@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna · Libellus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Libellus moon: "Luna". Live phase, same reckoning as the Almanac card (new moon 2000-01-06 18:14 UTC, synodic month 29.530588 d). */
+
+  /* ---- Libellus theme system (shared by every widget) ----
+     Default is AUTO: follows the viewer's light/dark setting (prefers-color-scheme).
+     URL: ?theme=auto|dark|light (parchment = light)   ?bg=card (default) | notion | clear
+     A small ◐ button in the corner cycles Auto → Dark → Light; the choice is remembered on that
+     device and shared live by every Libellus widget on the page. */
+  :root{--bg:#14100C;--ink:#EFE6D2;--dim:rgba(239,230,210,.48);--faint:rgba(239,230,210,.16);
+    --accent:#C8963E;--track:rgba(239,230,210,.10);--btn:rgba(239,230,210,.06);--btnh:rgba(200,150,62,.18);--glow:rgba(200,150,62,.22)}
+  body.light{--bg:#EFE6D2;--ink:#2A1E14;--dim:rgba(42,30,20,.52);--faint:rgba(42,30,20,.16);
+    --accent:#7A2E22;--track:rgba(42,30,20,.12);--btn:rgba(42,30,20,.05);--btnh:rgba(122,46,34,.12);--glow:rgba(122,46,34,.10)}
+  body.bg-notion{--bg:#191919} body.bg-notion.light{--bg:#FFFFFF}
+  body.bg-clear{--bg:transparent}
+  body{transition:background-color .35s,color .35s}
+  .lb-tg{position:fixed;right:6px;bottom:6px;width:20px;height:20px;border:0;padding:0;background:none;cursor:pointer;
+    color:var(--ink);opacity:0;transition:opacity .25s;z-index:9;display:flex;align-items:center;justify-content:center}
+  body:hover .lb-tg{opacity:.32} .lb-tg:hover,.lb-tg:focus-visible{opacity:.85!important;outline:none}
+  @media (hover:none){.lb-tg{opacity:.22}}
+  .lb-tg svg{width:13px;height:13px}
+  .lb-toast{position:fixed;right:30px;bottom:8px;font:italic 12px/1 "Cormorant Garamond",Georgia,serif;color:var(--dim);
+    opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .lb-toast.on{opacity:1}
+
+  :root{--lit:#EFE6D2;--shade:#2A2118;--crater:rgba(20,16,12,.09)}
+  body.light{--lit:#FBF6EA;--shade:#CFC2A8;--crater:rgba(42,30,20,.07)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Garamond,Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .w{display:flex;flex-direction:column;align-items:center;gap:min(2.4vh,11px);padding:10px;width:100%}
+  .moon{width:min(52vw,52vh,170px);aspect-ratio:1;filter:drop-shadow(0 0 18px var(--glow))}
+  .moon svg{width:100%;height:100%;overflow:visible}
+  .latin{font-size:clamp(11px,3.4vw,14px);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .name{font-size:clamp(17px,6vw,24px);line-height:1}
+  .meta{font-style:italic;font-size:clamp(12px,3.7vw,15px);color:var(--dim);text-align:center}
+  @media (max-height:210px){.meta{display:none}}
+</style>
+</head>
+<body>
+<button class="lb-tg" id="lbTg" aria-label="Switch light or dark" title="Theme: auto">
+  <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+</button><span class="lb-toast" id="lbToast"></span>
+<script>
+/* Libellus theme system */
+(function(){
+  var q=new URLSearchParams(location.search),B=document.body,K="libellus.theme";
+  var url=(q.get("theme")||"auto").toLowerCase(); if(url==="parchment")url="light";
+  if(url==="clear"){url="auto";B.classList.add("bg-clear")}
+  var bg=(q.get("bg")||"").toLowerCase(); if(bg==="notion"||bg==="clear")B.classList.add("bg-"+bg);
+  var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:true};
+  function stored(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function mode(){var s=stored();return(s==="auto"||s==="dark"||s==="light")?s:(url==="dark"||url==="light"?url:"auto")}
+  function apply(){var m=mode(),dark=m==="dark"||(m==="auto"&&mq.matches);
+    B.classList.toggle("light",!dark);var t=document.getElementById("lbTg");if(t)t.title="Theme: "+m;
+    if(window.onLibellusTheme)window.onLibellusTheme(dark)}
+  apply();
+  try{mq.addEventListener("change",apply)}catch(e){try{mq.addListener(apply)}catch(e2){}}
+  addEventListener("storage",function(e){if(e.key===K)apply()});
+  var tt;document.getElementById("lbTg").onclick=function(e){e.stopPropagation();
+    var order=["auto","dark","light"],next=order[(order.indexOf(mode())+1)%3];
+    try{localStorage.setItem(K,next)}catch(err){url=next}
+    apply();var el=document.getElementById("lbToast");
+    el.textContent=next==="auto"?"auto · follows your setting":next;el.classList.add("on");
+    clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},1400)};
+})();
+</script>
+<div class="w">
+  <div class="moon"><svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><clipPath id="disc"><circle cx="50" cy="50" r="44"/></clipPath></defs>
+    <circle cx="50" cy="50" r="44" fill="var(--shade)"/>
+    <path id="lit" fill="var(--lit)"/>
+    <g clip-path="url(#disc)" fill="var(--crater)">
+      <circle cx="36" cy="34" r="8"/><circle cx="60" cy="58" r="11"/><circle cx="62" cy="28" r="5"/>
+      <circle cx="30" cy="62" r="6"/><circle cx="48" cy="76" r="4"/><circle cx="74" cy="44" r="3.5"/><circle cx="44" cy="50" r="3"/>
+    </g>
+    <circle cx="50" cy="50" r="44" fill="none" stroke="var(--faint)" stroke-width=".6"/>
+  </svg></div>
+  <div class="latin" id="latin">Luna decrescens</div>
+  <div class="name" id="name">Waning Crescent</div>
+  <div class="meta" id="meta">18% lit · new moon in 5 days</div>
+</div>
+<script>
+(function(){
+  var SYN=29.530588, EPOCH=Date.UTC(2000,0,6,18,14);
+  var PH=[["New Moon","Luna nova"],["Waxing Crescent","Luna crescens"],["First Quarter","Prima quadra"],["Waxing Gibbous","Luna gibbosa crescens"],
+          ["Full Moon","Plenilunium"],["Waning Gibbous","Luna gibbosa decrescens"],["Last Quarter","Ultima quadra"],["Waning Crescent","Luna decrescens"]];
+  var $=function(i){return document.getElementById(i)};
+  function days(n){n=Math.round(n);return n<=0?"today":n===1?"tomorrow":"in "+n+" days"}
+  function draw(){
+    var age=(((Date.now()-EPOCH)/864e5)%SYN+SYN)%SYN, p=age/SYN;
+    var idx=Math.floor((age/SYN)*8+0.5)%8; // centred on the principal phases, as in the Almanac formula
+    var illum=(1-Math.cos(2*Math.PI*p))/2;
+    // lit region: outer limb on the lit side + terminator ellipse
+    var r=44,cx=50,top=cx+" "+(50-r),bot=cx+" "+(50+r),rx=Math.abs(Math.cos(2*Math.PI*p))*r,d;
+    if(p<.5) d="M"+top+" A"+r+" "+r+" 0 0 1 "+bot+" A"+rx+" "+r+" 0 0 "+(p>.25?1:0)+" "+top;
+    else     d="M"+top+" A"+r+" "+r+" 0 0 0 "+bot+" A"+rx+" "+r+" 0 0 "+(p>.75?1:0)+" "+top;
+    $("lit").setAttribute("d",illum<.005?"":d);
+    $("name").textContent=PH[idx][0]; $("latin").textContent=PH[idx][1];
+    var toFull=((SYN/2-age)%SYN+SYN)%SYN, toNew=SYN-age;
+    var next=toFull<toNew?"full moon "+days(toFull):"new moon "+days(toNew);
+    $("meta").textContent=Math.round(illum*100)+"% lit · "+next;
+  }
+  draw(); setInterval(draw,60000);
+})();
+</script>
+</body>
+</html>
