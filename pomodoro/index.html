@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hora · Libellus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Libellus pomodoro: "Hora".  Lengths: ?work=25&short=5&long=15&rounds=4 */
+
+  /* ---- Libellus theme system (shared by every widget) ----
+     Default is AUTO: follows the viewer's light/dark setting (prefers-color-scheme).
+     URL: ?theme=auto|dark|light (parchment = light)   ?bg=card (default) | notion | clear
+     A small ◐ button in the corner cycles Auto → Dark → Light; the choice is remembered on that
+     device and shared live by every Libellus widget on the page. */
+  :root{--bg:#14100C;--ink:#EFE6D2;--dim:rgba(239,230,210,.48);--faint:rgba(239,230,210,.16);
+    --accent:#C8963E;--track:rgba(239,230,210,.10);--btn:rgba(239,230,210,.06);--btnh:rgba(200,150,62,.18);--glow:rgba(200,150,62,.22)}
+  body.light{--bg:#EFE6D2;--ink:#2A1E14;--dim:rgba(42,30,20,.52);--faint:rgba(42,30,20,.16);
+    --accent:#7A2E22;--track:rgba(42,30,20,.12);--btn:rgba(42,30,20,.05);--btnh:rgba(122,46,34,.12);--glow:rgba(122,46,34,.10)}
+  body.bg-notion{--bg:#191919} body.bg-notion.light{--bg:#FFFFFF}
+  body.bg-clear{--bg:transparent}
+  body{transition:background-color .35s,color .35s}
+  .lb-tg{position:fixed;right:6px;bottom:6px;width:20px;height:20px;border:0;padding:0;background:none;cursor:pointer;
+    color:var(--ink);opacity:0;transition:opacity .25s;z-index:9;display:flex;align-items:center;justify-content:center}
+  body:hover .lb-tg{opacity:.32} .lb-tg:hover,.lb-tg:focus-visible{opacity:.85!important;outline:none}
+  @media (hover:none){.lb-tg{opacity:.22}}
+  .lb-tg svg{width:13px;height:13px}
+  .lb-toast{position:fixed;right:30px;bottom:8px;font:italic 12px/1 "Cormorant Garamond",Georgia,serif;color:var(--dim);
+    opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .lb-toast.on{opacity:1}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Garamond,"EB Garamond",Georgia,serif;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .w{display:flex;flex-direction:column;align-items:center;gap:min(3.2vh,14px);width:100%;padding:10px}
+  .modes{display:flex;gap:4px;font-size:clamp(11px,3.4vw,14px);letter-spacing:.14em;text-transform:uppercase}
+  .modes button{background:none;border:0;color:var(--dim);font:inherit;letter-spacing:inherit;cursor:pointer;padding:3px 7px;border-radius:3px}
+  .modes button.on{color:var(--accent)}
+  .modes button:hover{color:var(--ink)}
+  .dial{position:relative;width:min(62vw,62vh,210px);aspect-ratio:1}
+  .dial svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .dial circle{fill:none;stroke-width:2}
+  .track{stroke:var(--track)}
+  .arc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+  .ticks line{stroke:var(--dim);stroke-width:1}
+  .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .time{font-size:min(16vw,16vh,54px);font-weight:400;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.02em;line-height:1}
+  .label{font-style:italic;font-size:min(4.4vw,4.4vh,15px);color:var(--dim)}
+  .ctrls{display:flex;gap:8px}
+  .ctrls button{background:var(--btn);border:1px solid var(--track);color:var(--ink);font:inherit;
+    font-size:clamp(12px,3.6vw,15px);letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:3px;cursor:pointer;min-width:84px}
+  .ctrls button:hover{background:var(--btnh);border-color:var(--accent)}
+  .ctrls button.ghost{min-width:0;padding:6px 11px;color:var(--dim)}
+  .rounds{display:flex;gap:7px}
+  .rounds i{width:6px;height:6px;border-radius:50%;border:1px solid var(--dim)}
+  .rounds i.done{background:var(--accent);border-color:var(--accent)}
+  @media (max-height:200px){.modes,.rounds{display:none}}
+</style>
+</head>
+<body>
+<button class="lb-tg" id="lbTg" aria-label="Switch light or dark" title="Theme: auto">
+  <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+</button><span class="lb-toast" id="lbToast"></span>
+<script>
+/* Libellus theme system */
+(function(){
+  var q=new URLSearchParams(location.search),B=document.body,K="libellus.theme";
+  var url=(q.get("theme")||"auto").toLowerCase(); if(url==="parchment")url="light";
+  if(url==="clear"){url="auto";B.classList.add("bg-clear")}
+  var bg=(q.get("bg")||"").toLowerCase(); if(bg==="notion"||bg==="clear")B.classList.add("bg-"+bg);
+  var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:true};
+  function stored(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function mode(){var s=stored();return(s==="auto"||s==="dark"||s==="light")?s:(url==="dark"||url==="light"?url:"auto")}
+  function apply(){var m=mode(),dark=m==="dark"||(m==="auto"&&mq.matches);
+    B.classList.toggle("light",!dark);var t=document.getElementById("lbTg");if(t)t.title="Theme: "+m;
+    if(window.onLibellusTheme)window.onLibellusTheme(dark)}
+  apply();
+  try{mq.addEventListener("change",apply)}catch(e){try{mq.addListener(apply)}catch(e2){}}
+  addEventListener("storage",function(e){if(e.key===K)apply()});
+  var tt;document.getElementById("lbTg").onclick=function(e){e.stopPropagation();
+    var order=["auto","dark","light"],next=order[(order.indexOf(mode())+1)%3];
+    try{localStorage.setItem(K,next)}catch(err){url=next}
+    apply();var el=document.getElementById("lbToast");
+    el.textContent=next==="auto"?"auto · follows your setting":next;el.classList.add("on");
+    clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},1400)};
+})();
+</script>
+<div class="w">
+  <div class="modes" role="tablist">
+    <button data-m="work" class="on">Labor</button>
+    <button data-m="short">Otium</button>
+    <button data-m="long">Quies</button>
+  </div>
+  <div class="dial">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <g class="ticks" id="ticks"></g>
+      <circle class="track" cx="50" cy="50" r="44"/>
+      <circle class="arc" id="arc" cx="50" cy="50" r="44"/>
+    </svg>
+    <div class="face">
+      <div class="time" id="time">25:00</div>
+      <div class="label" id="label">a quarter-hour and ten</div>
+    </div>
+  </div>
+  <div class="ctrls">
+    <button id="go">Begin</button>
+    <button id="reset" class="ghost" title="Reset">↺</button>
+    <button id="skip" class="ghost" title="Skip">→</button>
+  </div>
+  <div class="rounds" id="rounds"></div>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  function num(k,d){var v=parseFloat(q.get(k));return v>0&&v<=180?v:d}
+  var LEN={work:num("work",25),short:num("short",5),long:num("long",15)};
+  var ROUNDS=Math.round(num("rounds",4));
+  var LABEL={work:"the work",short:"a short rest",long:"a long rest"};
+  var LINES={work:["the work","one thing only","stay with it","the page in front of you"],
+             short:["a short rest","stand, breathe","look out the window"],
+             long:["a long rest","walk a little","the work will wait"]};
+  var C=2*Math.PI*44, arc=document.getElementById("arc");
+  arc.style.strokeDasharray=C;
+  // twelve hour-ticks
+  var t=document.getElementById("ticks"),ns="http://www.w3.org/2000/svg";
+  for(var i=0;i<12;i++){var a=i*Math.PI/6,l=document.createElementNS(ns,"line");
+    l.setAttribute("x1",50+48.5*Math.cos(a));l.setAttribute("y1",50+48.5*Math.sin(a));
+    l.setAttribute("x2",50+46.5*Math.cos(a));l.setAttribute("y2",50+46.5*Math.sin(a));t.appendChild(l)}
+  var mode="work", total=LEN.work*60, left=total, endAt=null, timer=null, done=0;
+  var el={time:document.getElementById("time"),label:document.getElementById("label"),go:document.getElementById("go"),rounds:document.getElementById("rounds")};
+  function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),x=s%60;return(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+  function drawRounds(){el.rounds.innerHTML="";for(var i=0;i<ROUNDS;i++){var d=document.createElement("i");if(i<done%ROUNDS||(done>0&&done%ROUNDS===0&&mode==="long"))d.className="done";el.rounds.appendChild(d)}}
+  function paint(){
+    el.time.textContent=fmt(left);
+    arc.style.strokeDashoffset=C*(1-left/total);
+    document.title=(timer?fmt(left)+" · ":"")+"Hora · Libellus";
+  }
+  function setMode(m,keepLabel){
+    stop();mode=m;total=LEN[m]*60;left=total;
+    document.querySelectorAll(".modes button").forEach(function(b){b.classList.toggle("on",b.dataset.m===m)});
+    var ls=LINES[m]; el.label.textContent=keepLabel?ls[Math.floor(Math.random()*ls.length)]:LABEL[m];
+    el.go.textContent="Begin"; drawRounds(); paint();
+  }
+  function tick(){left=(endAt-Date.now())/1000;if(left<=0){left=0;paint();finish();return}paint()}
+  function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);el.go.textContent="Pause";unlock();paint()}
+  function stop(){if(timer){clearInterval(timer);timer=null}el.go.textContent=left<total?"Resume":"Begin";paint()}
+  function finish(){
+    clearInterval(timer);timer=null;chime();
+    if(mode==="work"){done++;setMode(done%ROUNDS===0?"long":"short",true)}else setMode("work",true);
+  }
+  // soft bell via Web Audio (no files needed)
+  var ctx=null;function unlock(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume()}catch(e){}}
+  function chime(){try{unlock();[0,0.9].forEach(function(dl){[523.25,784,1046.5].forEach(function(f,i){
+    var o=ctx.createOscillator(),g=ctx.createGain(),t0=ctx.currentTime+dl;o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.18/(i+1),t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+2.4);
+    o.connect(g);g.connect(ctx.destination);o.start(t0);o.stop(t0+2.5)})})}catch(e){}}
+  el.go.onclick=function(){timer?stop():start()};
+  document.getElementById("reset").onclick=function(){setMode(mode)};
+  document.getElementById("skip").onclick=function(){left=0;if(!timer){endAt=Date.now();timer=1}finish()};
+  document.querySelectorAll(".modes button").forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
+  document.addEventListener("keydown",function(e){if(e.code==="Space"){e.preventDefault();el.go.click()}});
+  setMode("work");
+})();
+</script>
+</body>
+</html>
