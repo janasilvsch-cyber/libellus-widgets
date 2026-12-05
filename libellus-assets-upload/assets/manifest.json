@@ -1,0 +1,852 @@
+[
+ {
+  "file": "img/T00_fool.jpg",
+  "kind": "tarot",
+  "title": "The Fool — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1144,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T01_magician.jpg",
+  "kind": "tarot",
+  "title": "The Magician — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1108,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T02_high-priestess.jpg",
+  "kind": "tarot",
+  "title": "The High Priestess — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1117,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T03_empress.jpg",
+  "kind": "tarot",
+  "title": "The Empress — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1123,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T04_emperor.jpg",
+  "kind": "tarot",
+  "title": "The Emperor — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1117,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T05_hierophant.jpg",
+  "kind": "tarot",
+  "title": "The Hierophant — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1114,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T06_lovers.jpg",
+  "kind": "tarot",
+  "title": "The Lovers — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1122,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T07_chariot.jpg",
+  "kind": "tarot",
+  "title": "The Chariot — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1111,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T08_strength.jpg",
+  "kind": "tarot",
+  "title": "Strength — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1114,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T09_hermit.jpg",
+  "kind": "tarot",
+  "title": "The Hermit — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1123,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T10_wheel-of-fortune.jpg",
+  "kind": "tarot",
+  "title": "Wheel of Fortune — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1104,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T11_justice.jpg",
+  "kind": "tarot",
+  "title": "Justice — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1114,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T12_hanged-man.jpg",
+  "kind": "tarot",
+  "title": "The Hanged Man — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1092,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T13_death.jpg",
+  "kind": "tarot",
+  "title": "Death — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1111,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T14_temperance.jpg",
+  "kind": "tarot",
+  "title": "Temperance — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1106,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T15_devil.jpg",
+  "kind": "tarot",
+  "title": "The Devil — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1090,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T16_tower.jpg",
+  "kind": "tarot",
+  "title": "The Tower — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1109,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T17_star.jpg",
+  "kind": "tarot",
+  "title": "The Star — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1114,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T18_moon.jpg",
+  "kind": "tarot",
+  "title": "The Moon — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1111,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T19_sun.jpg",
+  "kind": "tarot",
+  "title": "The Sun — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1114,
+   1919
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T20_judgement.jpg",
+  "kind": "tarot",
+  "title": "Judgement — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1115,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/T21_world.jpg",
+  "kind": "tarot",
+  "title": "The World — 1909 Smith–Waite tarot (Pamela Colman Smith, public domain)",
+  "tags": "tarot card colour",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "frame",
+  "size": [
+   1112,
+   1920
+  ],
+  "source": "Wikimedia Commons, RWS Tarot scans (original 1909 printing)"
+ },
+ {
+  "file": "img/W01_teniers-alchemist.jpg",
+  "kind": "painting",
+  "title": "Teniers, alchemist in his laboratory (oil, after D. Teniers II) — the live template cover",
+  "tags": "painting candle alchemist warm",
+  "focus": [
+   0.6,
+   0.42
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1222
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W02_teniers-alchemist-2.jpg",
+  "kind": "painting",
+  "title": "Teniers, alchemist (second version, oil)",
+  "tags": "painting alchemist warm",
+  "focus": [
+   0.6,
+   0.42
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1197
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W03_heerschop-gold.jpg",
+  "kind": "painting",
+  "title": "Heerschop 1665, alchemist making gold (oil); window light, scholar at desk",
+  "tags": "painting window study warm",
+  "focus": [
+   0.55,
+   0.45
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1253
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W04_alchemist-laboratory-oil.jpg",
+  "kind": "painting",
+  "title": "An alchemist's laboratory (oil); rich cluttered interior, books",
+  "tags": "painting books laboratory warm",
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1346
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W05_alchemist-steen.jpg",
+  "kind": "painting",
+  "title": "An alchemist, after Jan Steen (oil)",
+  "tags": "painting alchemist dark",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2095
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W06_alchemist-barnes-dark.jpg",
+  "kind": "painting",
+  "title": "An alchemist, E.C. Barnes (oil), very dark low-key",
+  "tags": "painting candle dark",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2214
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W07_alchemist-barnes-2.jpg",
+  "kind": "painting",
+  "title": "An alchemist, E.C. Barnes (oil)",
+  "tags": "painting alchemist",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2364
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W08_alchemist-barnes-3.jpg",
+  "kind": "painting",
+  "title": "An alchemist, E.C. Barnes (oil), red robe, skull",
+  "tags": "painting alchemist skull",
+  "focus": [
+   0.45,
+   0.35
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2450
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W10_vanitas-ledger-skull.jpg",
+  "kind": "painting",
+  "title": "Still life with a ledger, a skull and books, 1766 (oil) — vanitas, open book",
+  "tags": "painting skull books still-life candle",
+  "focus": [
+   0.6,
+   0.55
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1249
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W11_alchemist-phosphorus.jpg",
+  "kind": "engraving",
+  "title": "An alchemist discovering phosphorus, after Joseph Wright of Derby — glowing flask, gothic arches",
+  "tags": "engraving glow dramatic night",
+  "focus": [
+   0.3,
+   0.62
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2214
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W13_candlelight-drawing.jpg",
+  "kind": "engraving",
+  "title": "Interior by candlelight: men drawing at a table (etching)",
+  "tags": "engraving candle group",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1481
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W14_monk-skull-candle.jpg",
+  "kind": "engraving",
+  "title": "A monk contemplates a skull by candlelight (lithograph)",
+  "tags": "engraving candle skull contemplation",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1258,
+   1528
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W15_scholar-study-dou.jpg",
+  "kind": "engraving",
+  "title": "A scholar in his study, after Gerrit Dou (engraving) — arched window, globe, books",
+  "tags": "engraving study scholar window",
+  "focus": [
+   0.6,
+   0.45
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2007
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W16_scholar-globe-dark.jpg",
+  "kind": "engraving",
+  "title": "A scholar sits reading beside a globe (dark line engraving, 1784)",
+  "tags": "engraving dark reading scholar",
+  "focus": [
+   0.55,
+   0.45
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2003
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W17_scholar-globe-2.jpg",
+  "kind": "engraving",
+  "title": "A scholar reading in a vaulted study, spiral stair (engraving)",
+  "tags": "engraving reading architecture",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1438
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W18_astronomer-window.jpg",
+  "kind": "engraving",
+  "title": "An astronomer at a window with a telescope (engraving, Grignion after Wale)",
+  "tags": "engraving night stars study",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1327
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W19_astronomer-globe.jpg",
+  "kind": "engraving",
+  "title": "An astrologer/astronomer leaning on a planetary globe (engraving portrait)",
+  "tags": "engraving portrait astrology",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2029
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W20_bodleian-duke-humfrey.jpg",
+  "kind": "engraving",
+  "title": "Bodleian Library, Duke Humfrey's library with a man studying (engraving)",
+  "tags": "engraving library oxford",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   1216
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W22_macrocosm-debry.jpg",
+  "kind": "engraving",
+  "title": "Microcosm and macrocosm, de Bry 1617 (Fludd) — cosmic man in circles",
+  "tags": "engraving cosmic hermetic diagram",
+  "focus": [
+   0.5,
+   0.7
+  ],
+  "grade": "gilt",
+  "fit": "fill",
+  "size": [
+   1600,
+   2601
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W23_philosopher-stone-path.jpg",
+  "kind": "engraving",
+  "title": "Emblem: the path to the philosopher's stone (etching, Defehrt) — tiered alchemical tree",
+  "tags": "engraving emblem alchemy",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "grade": "gilt",
+  "fit": "fill",
+  "size": [
+   1600,
+   2502
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W24_basil-valentine-jar.jpg",
+  "kind": "engraving",
+  "title": "Basil Valentine contemplates a jar with homunculi (engraving), library behind",
+  "tags": "engraving alchemy library",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "gilt",
+  "fit": "fill",
+  "size": [
+   1042,
+   1748
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W25_monster-flask.jpg",
+  "kind": "engraving",
+  "title": "Three-headed monster in an alchemical flask (hand-coloured)",
+  "tags": "colour emblem flask",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "fill",
+  "size": [
+   1600,
+   3261
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W26_hermes-trismegistus.jpg",
+  "kind": "engraving",
+  "title": "Hermes Trismegistus with figures (engraving)",
+  "tags": "engraving hermes",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "grade": "gilt",
+  "fit": "fill",
+  "size": [
+   1600,
+   2738
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W27_khunrath-1.jpg",
+  "kind": "texture",
+  "title": "Old book edge, close-up (photograph of a volume of Khunrath) — paper texture on black",
+  "tags": "texture book pages macro",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2398
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W28_khunrath-2.jpg",
+  "kind": "texture",
+  "title": "Old book block, close-up (photograph) — pages on black",
+  "tags": "texture book pages macro",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2247
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W29_khunrath-3.jpg",
+  "kind": "painting",
+  "title": "Khunrath, Amphitheatrum 1595: the laboratory-oratory (hand-coloured roundel)",
+  "tags": "colour hermetic laboratory oratory",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "grade": "none",
+  "fit": "fill",
+  "size": [
+   1356,
+   1404
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W32_time-hourglass-geometry.jpg",
+  "kind": "engraving",
+  "title": "Time with scythe and hourglass beside Geometry (red-chalk engraving)",
+  "tags": "engraving time hourglass",
+  "focus": [
+   0.45,
+   0.35
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   918,
+   1398
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ },
+ {
+  "file": "img/W33_death-hourglass.jpg",
+  "kind": "engraving",
+  "title": "Winged Death with an hourglass over worldly goods (mezzotint)",
+  "tags": "engraving vanitas hourglass dark",
+  "focus": [
+   0.55,
+   0.45
+  ],
+  "grade": "candle",
+  "fit": "fill",
+  "size": [
+   1600,
+   2042
+  ],
+  "source": "Wellcome Collection, Public Domain Mark"
+ }
+]
