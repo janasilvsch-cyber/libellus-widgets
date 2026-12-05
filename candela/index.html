@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candela · Libellus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Libellus candle: "Candela". A living candle; click it to snuff or relight.
+     ?text=Lux in tenebris  ?sub=(small italic line)
+     ?burn=30  → a reading candle: it burns down over 30 minutes from when it's lit, then goes out. */
+
+  /* ---- Libellus theme system (shared by every widget) ----
+     Default is AUTO: follows the viewer's light/dark setting (prefers-color-scheme).
+     URL: ?theme=auto|dark|light (parchment = light)   ?bg=card (default) | notion | clear
+     A small ◐ button in the corner cycles Auto → Dark → Light; the choice is remembered on that
+     device and shared live by every Libellus widget on the page. */
+  :root{--bg:#14100C;--ink:#EFE6D2;--dim:rgba(239,230,210,.48);--faint:rgba(239,230,210,.16);
+    --accent:#C8963E;--track:rgba(239,230,210,.10);--btn:rgba(239,230,210,.06);--btnh:rgba(200,150,62,.18);--glow:rgba(200,150,62,.22)}
+  body.light{--bg:#EFE6D2;--ink:#2A1E14;--dim:rgba(42,30,20,.52);--faint:rgba(42,30,20,.16);
+    --accent:#7A2E22;--track:rgba(42,30,20,.12);--btn:rgba(42,30,20,.05);--btnh:rgba(122,46,34,.12);--glow:rgba(122,46,34,.10)}
+  body.bg-notion{--bg:#191919} body.bg-notion.light{--bg:#FFFFFF}
+  body.bg-clear{--bg:transparent}
+  body{transition:background-color .35s,color .35s}
+  .lb-tg{position:fixed;right:6px;bottom:6px;width:20px;height:20px;border:0;padding:0;background:none;cursor:pointer;
+    color:var(--ink);opacity:0;transition:opacity .25s;z-index:9;display:flex;align-items:center;justify-content:center}
+  body:hover .lb-tg{opacity:.32} .lb-tg:hover,.lb-tg:focus-visible{opacity:.85!important;outline:none}
+  @media (hover:none){.lb-tg{opacity:.22}}
+  .lb-tg svg{width:13px;height:13px}
+  .lb-toast{position:fixed;right:30px;bottom:8px;font:italic 12px/1 "Cormorant Garamond",Georgia,serif;color:var(--dim);
+    opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .lb-toast.on{opacity:1}
+
+  :root{--wax1:#F3E9D2;--wax2:#D9C9A6;--wax3:#B9A47C;--dish:#8C6A2E;--dish2:#5E4520}
+  body.light{--wax1:#FFFBF1;--wax2:#E8DCC0;--wax3:#CDBB94;--dish:#9A7434;--dish2:#6E5226}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Garamond,Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .w{display:flex;flex-direction:column;align-items:center;gap:min(2.2vh,10px);padding:8px;width:100%;--u:min(.62vh,1.1vw,2.6px)}
+  .stage{position:relative;width:calc(var(--u)*80);height:calc(var(--u)*100);cursor:pointer}
+  .aura{position:absolute;left:50%;top:calc(var(--u)*22);width:calc(var(--u)*120);height:calc(var(--u)*120);transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(255,190,90,.30) 0%,rgba(200,150,62,.12) 30%,rgba(200,150,62,0) 62%);
+    animation:breathe 3.2s ease-in-out infinite;transition:opacity .8s;pointer-events:none}
+  body.light .aura{background:radial-gradient(circle,rgba(230,160,60,.22) 0%,rgba(200,140,60,.08) 32%,rgba(200,140,60,0) 62%)}
+  @keyframes breathe{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+  .candle{position:absolute;left:50%;bottom:calc(var(--u)*12);width:calc(var(--u)*20);height:var(--h,calc(var(--u)*56));transform:translateX(-50%);
+    border-radius:calc(var(--u)*2.2) calc(var(--u)*2.2) calc(var(--u)*1) calc(var(--u)*1);
+    background:linear-gradient(90deg,var(--wax3) 0%,var(--wax1) 38%,var(--wax2) 72%,var(--wax3) 100%);transition:height 1s linear}
+  .candle::before{content:"";position:absolute;left:12%;top:-1px;width:30%;height:calc(var(--u)*9);border-radius:0 0 calc(var(--u)*3) calc(var(--u)*3);
+    background:linear-gradient(90deg,var(--wax2),var(--wax1))}
+  .candle::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--u)*2.4);border-radius:50%;
+    background:radial-gradient(ellipse at 50% 40%,rgba(255,200,110,.55),rgba(255,200,110,0) 70%);transition:opacity .8s}
+  .wick{position:absolute;left:50%;top:calc(var(--u)*-3.2);width:calc(var(--u)*.9);height:calc(var(--u)*3.6);transform:translateX(-50%);
+    background:linear-gradient(#2a1a0e,#120a05);border-radius:1px}
+  .flame{position:absolute;left:50%;bottom:calc(100% + var(--u)*1.6);width:calc(var(--u)*7.2);height:calc(var(--u)*17);
+    transform-origin:50% 92%;transform:translateX(-50%);border-radius:50% 50% 45% 45% / 64% 64% 36% 36%;
+    background:radial-gradient(ellipse at 50% 78%,#fffdf2 0%,#ffe7a6 22%,#ffbf55 48%,rgba(230,120,30,.7) 70%,rgba(200,90,20,0) 100%);
+    filter:blur(.3px);animation:flick 1.6s ease-in-out infinite;transition:opacity .35s,height .35s}
+  .flame::before{content:"";position:absolute;left:50%;bottom:4%;width:42%;height:30%;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(ellipse,rgba(70,110,200,.55),rgba(70,110,200,0) 70%)}
+  @keyframes flick{0%{transform:translateX(-50%) rotate(-1.5deg) scaleY(1)}25%{transform:translateX(-50%) rotate(1.2deg) scaleY(1.05)}
+    50%{transform:translateX(-50%) rotate(-.6deg) scaleY(.97)}75%{transform:translateX(-50%) rotate(1.6deg) scaleY(1.03)}100%{transform:translateX(-50%) rotate(-1.5deg) scaleY(1)}}
+  .smoke{position:absolute;left:50%;bottom:calc(100% + var(--u)*2);width:calc(var(--u)*3);height:calc(var(--u)*24);transform:translateX(-50%);opacity:0;
+    background:radial-gradient(ellipse at 50% 100%,rgba(200,190,175,.5),rgba(200,190,175,0) 70%);border-radius:50%;filter:blur(1.5px)}
+  .out .smoke{animation:smoke 2.6s ease-out 1}
+  @keyframes smoke{0%{opacity:.8;transform:translateX(-50%) translateY(0) scaleX(1)}100%{opacity:0;transform:translateX(-30%) translateY(calc(var(--u)*-14)) scaleX(2.6)}}
+  .out .flame{opacity:0;height:0} .out .aura{opacity:0} .out .candle::after{opacity:0}
+  .dish{position:absolute;left:50%;bottom:calc(var(--u)*6);width:calc(var(--u)*46);height:calc(var(--u)*8);transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(ellipse at 50% 30%,var(--dish) 0%,var(--dish2) 75%)}
+  .dish::after{content:"";position:absolute;left:8%;right:8%;top:18%;height:38%;border-radius:50%;background:rgba(0,0,0,.18)}
+  .text{font-size:clamp(13px,4.4vw,18px);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-align:center}
+  .sub{font-style:italic;font-size:clamp(12px,3.7vw,15px);color:var(--dim);text-align:center;min-height:1em}
+  @media (max-height:230px){.sub{display:none}}
+  @media (prefers-reduced-motion:reduce){.flame,.aura{animation:none}}
+</style>
+</head>
+<body>
+<button class="lb-tg" id="lbTg" aria-label="Switch light or dark" title="Theme: auto">
+  <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+</button><span class="lb-toast" id="lbToast"></span>
+<script>
+/* Libellus theme system */
+(function(){
+  var q=new URLSearchParams(location.search),B=document.body,K="libellus.theme";
+  var url=(q.get("theme")||"auto").toLowerCase(); if(url==="parchment")url="light";
+  if(url==="clear"){url="auto";B.classList.add("bg-clear")}
+  var bg=(q.get("bg")||"").toLowerCase(); if(bg==="notion"||bg==="clear")B.classList.add("bg-"+bg);
+  var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:true};
+  function stored(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function mode(){var s=stored();return(s==="auto"||s==="dark"||s==="light")?s:(url==="dark"||url==="light"?url:"auto")}
+  function apply(){var m=mode(),dark=m==="dark"||(m==="auto"&&mq.matches);
+    B.classList.toggle("light",!dark);var t=document.getElementById("lbTg");if(t)t.title="Theme: "+m;
+    if(window.onLibellusTheme)window.onLibellusTheme(dark)}
+  apply();
+  try{mq.addEventListener("change",apply)}catch(e){try{mq.addListener(apply)}catch(e2){}}
+  addEventListener("storage",function(e){if(e.key===K)apply()});
+  var tt;document.getElementById("lbTg").onclick=function(e){e.stopPropagation();
+    var order=["auto","dark","light"],next=order[(order.indexOf(mode())+1)%3];
+    try{localStorage.setItem(K,next)}catch(err){url=next}
+    apply();var el=document.getElementById("lbToast");
+    el.textContent=next==="auto"?"auto · follows your setting":next;el.classList.add("on");
+    clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},1400)};
+})();
+</script>
+<div class="w">
+  <div class="stage" id="stage" title="Click to snuff or light the candle">
+    <div class="aura"></div>
+    <div class="dish"></div>
+    <div class="candle" id="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+  </div>
+  <div class="text" id="text">Lux in tenebris</div>
+  <div class="sub" id="sub">the candle hour</div>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)};
+  var burn=parseFloat(q.get("burn")); burn=burn>0&&burn<=240?burn:0;
+  if(q.get("text")!==null)$("text").textContent=q.get("text");
+  var subP=q.get("sub");
+  var stage=$("stage"),candle=$("candle"),lit=true,litAt=Date.now(),FULL=56,STUB=12;
+  function hourLine(){var h=new Date().getHours();
+    return h<5?"the small hours":h<12?"the morning pages":h<17?"the afternoon's work":h<21?"the candle hour":"the night watch"}
+  function setH(units){candle.style.setProperty("--h","calc(var(--u)*"+units+")")}
+  function tick(){
+    if(burn&&lit){var f=Math.min(1,(Date.now()-litAt)/(burn*60000));setH(FULL-(FULL-STUB)*f);
+      var m=Math.ceil(burn*(1-f));$("sub").textContent=f>=1?"burnt down · click to light another":m+(m===1?" minute":" minutes")+" of light left";
+      if(f>=1)snuff(true)}
+    else if(!burn)$("sub").textContent=subP!==null?subP:(lit?hourLine():"click to light");
+  }
+  function snuff(keepText){lit=false;stage.classList.remove("out");void stage.offsetWidth;stage.classList.add("out");if(!keepText)tick()}
+  function light(){lit=true;stage.classList.remove("out");litAt=Date.now();setH(FULL);tick()}
+  stage.onclick=function(){lit?snuff():light()};
+  if(burn)$("sub").textContent=burn+" minutes of light";
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
