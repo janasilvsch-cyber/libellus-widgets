@@ -1,0 +1,44 @@
+name: Fetch pin images
+# Drop a file in pins/inbox/ with one "name<TAB>url" per line (fresh Canva export links).
+# This downloads each image to pins/<name>.png, deletes the inbox file and commits.
+# Permanent link: https://raw.githubusercontent.com/janasilvsch-cyber/libellus-widgets/main/pins/<name>.png
+on:
+  push:
+    paths: ['pins/inbox/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fetch-pins
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images
+        run: |
+          set -u
+          shopt -s nullglob
+          ok=0; bad=0
+          for f in pins/inbox/*.tsv; do
+            while IFS=$'\t' read -r name url; do
+              [ -z "${name:-}" ] && continue
+              if curl -fsSL --retry 3 -o "pins/${name}.png" "$url" && file "pins/${name}.png" | grep -q 'PNG image'; then
+                echo "OK  $name"; ok=$((ok+1))
+              else
+                echo "FAIL $name"; rm -f "pins/${name}.png"; bad=$((bad+1))
+              fi
+            done < "$f"
+            git rm -q "$f"
+          done
+          echo "fetched=$ok failed=$bad"
+      - name: Commit
+        run: |
+          git config user.name "libellus-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A pins
+          git diff --cached --quiet && exit 0
+          git commit -m "Fetch pin images"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
