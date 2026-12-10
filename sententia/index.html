@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sententia · Libellus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+  /* Libellus line of the day: "Sententia". One short passage a day, the same for everyone on the same date,
+     from public-domain translations: the Corpus Hermeticum (G. R. S. Mead, 1906), The Kybalion (1908) and
+     Marcus Aurelius's Meditations (George Long, 1862). Every line was checked against the source text; a few long passages are cut at a semicolon, and a double hyphen is printed as a colon or comma.
+     Click or tap for another line (today's comes back tomorrow).
+     URL options: ?source=hermetica|kybalion|aurelius (one source only; combine with commas) · plus the shared ?theme= and ?bg= */
+
+  /* Libellus sky: "Caelum". The planets where they are right now, on an engraved zodiac wheel.
+     Positions are computed in the page by Astronomy Engine (MIT, bundled below), accurate to well under a degree.
+     URL options: ?aspects=0 hides aspect lines · ?caption=0 hides the text under the wheel · plus the shared ?theme= and ?bg= */
+
+  /* ---- Libellus theme system (shared by every widget) ----
+     Default is AUTO: follows the viewer's light/dark setting (prefers-color-scheme).
+     URL: ?theme=auto|dark|light (parchment = light)   ?bg=card (default) | notion | clear
+     A small ◐ button in the corner cycles Auto → Dark → Light; the choice is remembered on that
+     device and shared live by every Libellus widget on the page. */
+  :root{--bg:#14100C;--ink:#EFE6D2;--dim:rgba(239,230,210,.48);--faint:rgba(239,230,210,.16);
+    --accent:#C8963E;--track:rgba(239,230,210,.10);--btn:rgba(239,230,210,.06);--btnh:rgba(200,150,62,.18);--glow:rgba(200,150,62,.22)}
+  body.light{--bg:#EFE6D2;--ink:#2A1E14;--dim:rgba(42,30,20,.52);--faint:rgba(42,30,20,.16);
+    --accent:#7A2E22;--track:rgba(42,30,20,.12);--btn:rgba(42,30,20,.05);--btnh:rgba(122,46,34,.12);--glow:rgba(122,46,34,.10)}
+  body.bg-notion{--bg:#191919} body.bg-notion.light{--bg:#FFFFFF}
+  body.bg-clear{--bg:transparent}
+  body{transition:background-color .35s,color .35s}
+  .lb-tg{position:fixed;right:6px;bottom:6px;width:20px;height:20px;border:0;padding:0;background:none;cursor:pointer;
+    color:var(--ink);opacity:0;transition:opacity .25s;z-index:9;display:flex;align-items:center;justify-content:center}
+  body:hover .lb-tg{opacity:.32} .lb-tg:hover,.lb-tg:focus-visible{opacity:.85!important;outline:none}
+  @media (hover:none){.lb-tg{opacity:.22}}
+  .lb-tg svg{width:13px;height:13px}
+  .lb-toast{position:fixed;right:30px;bottom:8px;font:italic 12px/1 "Cormorant Garamond",Georgia,serif;color:var(--dim);
+    opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .lb-toast.on{opacity:1}
+
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Garamond,Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-font-smoothing:antialiased;cursor:pointer}
+  .w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.4vh,16px);padding:clamp(12px,5vw,36px);width:100%;height:100%;max-width:760px;text-align:center}
+  .orn{color:var(--accent);font-size:clamp(11px,3vw,14px);letter-spacing:.5em;opacity:.85;padding-left:.5em}
+  .q{font-style:italic;line-height:1.28;transition:opacity .35s;max-width:32em}
+  .src{font-size:clamp(9.5px,2.6vw,12px);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);line-height:1.4;transition:opacity .35s}
+  .src i{text-transform:none;letter-spacing:.03em;font-size:1.12em}
+  .fade .q,.fade .src{opacity:0}
+</style>
+</head>
+<body>
+<button class="lb-tg" id="lbTg" aria-label="Switch light or dark" title="Theme: auto">
+  <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+</button><span class="lb-toast" id="lbToast"></span>
+<script>
+/* Libellus theme system */
+(function(){
+  var q=new URLSearchParams(location.search),B=document.body,K="libellus.theme";
+  var url=(q.get("theme")||"auto").toLowerCase(); if(url==="parchment")url="light";
+  if(url==="clear"){url="auto";B.classList.add("bg-clear")}
+  var bg=(q.get("bg")||"").toLowerCase(); if(bg==="notion"||bg==="clear")B.classList.add("bg-"+bg);
+  var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:true};
+  function stored(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function mode(){var s=stored();return(s==="auto"||s==="dark"||s==="light")?s:(url==="dark"||url==="light"?url:"auto")}
+  function apply(){var m=mode(),dark=m==="dark"||(m==="auto"&&mq.matches);
+    B.classList.toggle("light",!dark);var t=document.getElementById("lbTg");if(t)t.title="Theme: "+m;
+    if(window.onLibellusTheme)window.onLibellusTheme(dark)}
+  apply();
+  try{mq.addEventListener("change",apply)}catch(e){try{mq.addListener(apply)}catch(e2){}}
+  addEventListener("storage",function(e){if(e.key===K)apply()});
+  var tt;document.getElementById("lbTg").onclick=function(e){e.stopPropagation();
+    var order=["auto","dark","light"],next=order[(order.indexOf(mode())+1)%3];
+    try{localStorage.setItem(K,next)}catch(err){url=next}
+    apply();var el=document.getElementById("lbToast");
+    el.textContent=next==="auto"?"auto · follows your setting":next;el.classList.add("on");
+    clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},1400)};
+})();
+</script>
+<div class="w" id="w" title="Tap for another line">
+  <div class="orn">· ✶ ·</div>
+  <div class="q" id="q">&nbsp;</div>
+  <div class="src" id="src">&nbsp;</div>
+</div>
+<script>
+(function(){
+  var H="Corpus Hermeticum", HM=" · <i>tr. G. R. S. Mead</i>", KY="The Kybalion", MA="Marcus Aurelius", ML=" · <i>tr. George Long</i>";
+  // [text, source label, group]
+  var L=[
+    ["If, then, thou dost not make thyself like unto God, thou canst not know Him. For like is knowable unto like alone.",H+" XI"+HM,"hermetica"],
+    ["Become more lofty than all height, and lower than all depth.",H+" XI"+HM,"hermetica"],
+    ["Conceiving nothing is impossible unto thyself, think thyself deathless and able to know all: all arts, all sciences, the way of every life.",H+" XI"+HM,"hermetica"],
+    ["Behold what power, what swiftness, thou dost have!",H+" XI"+HM,"hermetica"],
+    ["And this is, My beloved, Life; this is the Beautiful; this is the Good; this, God.",H+" XI"+HM,"hermetica"],
+    ["Gods are immortal men, and men are mortal gods.",H+" XII"+HM,"hermetica"],
+    ["That Light, He said, am I, thy God, Mind, prior to Moist Nature which appeared from Darkness.",H+" I · Poemandres"+HM,"hermetica"],
+    ["As above, so below; as below, so above.",KY+" · 1908","kybalion"],
+    ["The lips of wisdom are closed, except to the ears of Understanding.",KY+" · 1908","kybalion"],
+    ["When the ears of the student are ready to hear, then cometh the lips to fill them with wisdom.",KY+" · 1908","kybalion"],
+    ["THE ALL is MIND; The Universe is Mental.",KY+" · 1908","kybalion"],
+    ["Nothing rests; everything moves; everything vibrates.",KY+" · 1908","kybalion"],
+    ["Everything is Dual; everything has poles; everything has its pair of opposites; like and unlike are the same; opposites are identical in nature, but different in degree; extremes meet; all truths are but half-truths; all paradoxes may be reconciled.",KY+" · 1908","kybalion"],
+    ["Everything flows, out and in; everything has its tides; all things rise and fall; the pendulum-swing manifests in everything; the measure of the swing to the right is the measure of the swing to the left; rhythm compensates.",KY+" · 1908","kybalion"],
+    ["Every Cause has its Effect; every Effect has its Cause; everything happens according to Law; Chance is but a name for Law not recognized.",KY+" · 1908","kybalion"],
+    ["To change your mood or mental state, change your vibration.",KY+" · 1908","kybalion"],
+    ["True Hermetic Transmutation is a Mental Art.",KY+" · 1908","kybalion"],
+    ["The possession of Knowledge, unless accompanied by a manifestation and expression in Action, is like the hoarding of precious metals: a vain and foolish thing.",KY+" · 1908","kybalion"],
+    ["The universe is transformation: life is opinion.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["No longer talk at all about the kind of man that a good man ought to be, but be such.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Everything is only for a day, both that which remembers and that which is remembered.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["If it is not right, do not do it: if it is not true, do not say it.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["In the morning when thou risest unwillingly, let this thought be present: I am rising to the work of a human being.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Nothing happens to any man which he is not formed by nature to bear.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Do not act as if thou wert going to live ten thousand years.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Love the art, poor as it may be, which thou hast learned, and be content with it.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["The art of life is more like the wrestler's art than the dancer's, in respect of this, that it should stand ready and firm to meet onsets which are sudden and unexpected.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Adorn thyself with simplicity and modesty.",MA+" · <i>Meditations</i>"+ML,"aurelius"],
+    ["Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.",MA+" · <i>Meditations</i>"+ML,"aurelius"]
+  ];
+  var q=new URLSearchParams(location.search), want=(q.get("source")||"").toLowerCase().split(",").filter(Boolean);
+  if(want.length){var f=L.filter(function(x){return want.indexOf(x[2])>=0});if(f.length)L=f}
+  var $=function(i){return document.getElementById(i)};
+  function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  // a fixed shuffle so consecutive days never repeat until every line has had its turn
+  var order=L.map(function(_,i){return i}); (function(){var h=hash("libellus·sententia");for(var i=order.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;var j=h%(i+1),t=order[i];order[i]=order[j];order[j]=t}})();
+  function dayIndex(d){var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return order[((n%order.length)+order.length)%order.length]}
+  var today=key(new Date()), cur=dayIndex(new Date());
+
+  function fit(){ // largest size that fits the box
+    var el=$("q"), w=$("w"), lo=11, hi=34;
+    var room=innerHeight-($("src").offsetHeight+$("w").querySelector(".orn").offsetHeight)-Math.min(innerHeight*.2,90);
+    while(hi-lo>.5){var m=(lo+hi)/2; el.style.fontSize=m+"px"; (el.scrollHeight<=room&&el.scrollWidth<=w.clientWidth)?lo=m:hi=m}
+    el.style.fontSize=lo+"px";
+  }
+  function show(i,animate){
+    function put(){ $("q").textContent="“"+L[i][0]+"”"; $("src").innerHTML=L[i][1]; fit(); document.body.classList.remove("fade") }
+    if(animate){document.body.classList.add("fade");setTimeout(put,350)}else put();
+  }
+  document.body.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest(".lb-tg"))return; cur=order[(order.indexOf(cur)+1)%order.length]; show(cur,true) });
+  addEventListener("resize",function(){clearTimeout(window._f);window._f=setTimeout(fit,120)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  show(cur,false);
+  setInterval(function(){var k=key(new Date());if(k!==today){today=k;cur=dayIndex(new Date());show(cur,true)}},60*1000);
+})();
+</script>
+</body>
+</html>
