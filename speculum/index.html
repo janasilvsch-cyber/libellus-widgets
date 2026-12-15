@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speculum · Libellus</title>
+<script>/* Libellus time shim: ?at=2026-12-20T12:30 */(function(){try{var a=new URLSearchParams(location.search).get("at");if(!a)return;var D=Date,off=new D(a).getTime()-D.now();if(isNaN(off))return;function N(){var x=[].slice.call(arguments);if(!(this instanceof N))return new D(D.now()+off).toString();return x.length?new(Function.prototype.bind.apply(D,[null].concat(x))):new D(D.now()+off)}N.prototype=D.prototype;N.now=function(){return D.now()+off};N.UTC=D.UTC;N.parse=D.parse;window.Date=N}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+  /* Speculum: a mirror of your readings. 78 cells, one per card, glowing by how often each has come up; most-drawn cards, reversal % and suit balance. Paste cards from the Reading log (✎ in the corner); the list stays in this browser. Shows a sample until you paste. ?demo=1 replays the fill · ?at= . */
+
+  /* ---- Libellus theme system (shared by every widget) ----
+     Default is AUTO: follows the viewer's light/dark setting (prefers-color-scheme).
+     URL: ?theme=auto|dark|light (parchment = light)   ?bg=card (default) | notion | clear
+     A small ◐ button in the corner cycles Auto → Dark → Light; the choice is remembered on that
+     device and shared live by every Libellus widget on the page. */
+  :root{--bg:#14100C;--ink:#EFE6D2;--dim:rgba(239,230,210,.48);--faint:rgba(239,230,210,.16);
+    --accent:#C8963E;--track:rgba(239,230,210,.10);--btn:rgba(239,230,210,.06);--btnh:rgba(200,150,62,.18);--glow:rgba(200,150,62,.22)}
+  body.light{--bg:#EFE6D2;--ink:#2A1E14;--dim:rgba(42,30,20,.52);--faint:rgba(42,30,20,.16);
+    --accent:#7A2E22;--track:rgba(42,30,20,.12);--btn:rgba(42,30,20,.05);--btnh:rgba(122,46,34,.12);--glow:rgba(122,46,34,.10)}
+  body.bg-notion{--bg:#191919} body.bg-notion.light{--bg:#FFFFFF}
+  body.bg-clear{--bg:transparent}
+  body{transition:background-color .35s,color .35s}
+  .lb-tg{position:fixed;right:6px;bottom:6px;width:20px;height:20px;border:0;padding:0;background:none;cursor:pointer;
+    color:var(--ink);opacity:0;transition:opacity .25s;z-index:9;display:flex;align-items:center;justify-content:center}
+  body:hover .lb-tg{opacity:.32} .lb-tg:hover,.lb-tg:focus-visible{opacity:.85!important;outline:none}
+  @media (hover:none){.lb-tg{opacity:.22}}
+  .lb-tg svg{width:13px;height:13px}
+  .lb-toast{position:fixed;right:30px;bottom:8px;font:italic 12px/1 "Cormorant Garamond",Georgia,serif;color:var(--dim);
+    opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .lb-toast.on{opacity:1}
+
+  /* jewel accents (v1.3): oxblood, royal purple, verdigris, moss */
+  :root{--ox:#A4483A;--pu:#8E6BAE;--ve:#5E9C90;--mo:#8A9A5B}
+  body.light{--ox:#7A2E22;--pu:#4B2A5C;--ve:#3E6B63;--mo:#4E5A34}
+  /* stronger muted text (contrast) */
+  :root{--dim:rgba(239,230,210,.64)} body.light{--dim:rgba(42,30,20,.70)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Garamond,Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .gly{font-family:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol",serif;font-style:normal}
+  .cta{display:none;position:fixed;left:0;right:0;bottom:8px;text-align:center;font:italic 14px/1.2 "Cormorant Garamond",Georgia,serif}
+  .cta a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--faint)}
+  body.top .cta{display:block}
+
+  .w{height:100%;display:flex;flex-direction:column;justify-content:flex-start;padding-top:14px!important;gap:min(1.3vh,6px);padding:10px 12px}
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;white-space:nowrap}
+  .latin{font-size:clamp(12px,3.8vw,16px);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .sub{font-style:italic;font-size:clamp(11px,3.3vw,14px);color:var(--dim)}
+  svg{width:100%;height:auto;display:block}
+  .c rect{stroke:var(--faint);stroke-width:.25;transition:fill-opacity .6s}
+  .c text{font-size:2.6px;text-anchor:middle;fill:var(--dim)}
+  .c.hot text{fill:var(--bg);font-weight:600}
+  .top3{font-size:clamp(12px,3.6vw,15px);text-align:center;line-height:1.25}
+  .top3 b{font-weight:500;color:var(--accent)}
+  .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--track)}
+  .bar span{display:block;height:100%;transition:width .8s}
+  .leg{display:flex;justify-content:space-between;font-size:clamp(10px,3vw,12.5px);color:var(--dim);font-style:italic}
+  .leg i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:middle}
+  :root{--gold:#C8963E} body.light{--gold:#9A6B1F}
+  body.top .tools{bottom:30px}
+  .tools2{background:none;border:0;color:var(--accent);font:inherit;font-style:normal;cursor:pointer;margin-left:4px}
+  .tools{position:fixed;left:8px;bottom:6px;font:italic 12px "Cormorant Garamond",serif;color:var(--dim);cursor:pointer;opacity:.0;transition:opacity .25s;background:none;border:0}
+  body:hover .tools{opacity:.7} @media (hover:none){.tools{opacity:.5}}
+  .pane{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;gap:6px;padding:12px;z-index:10}
+  .pane.on{display:flex}
+  .pane p{font-size:13px;color:var(--dim);font-style:italic;line-height:1.3}
+  textarea{flex:1;background:var(--btn);color:var(--ink);border:1px solid var(--faint);border-radius:3px;font:14px "Cormorant Garamond",serif;padding:6px;resize:none;outline:none}
+  .row{display:flex;gap:6px;justify-content:flex-end}
+  .row button{background:var(--btn);color:var(--accent);border:1px solid var(--faint);border-radius:3px;font:inherit;font-size:13px;letter-spacing:.08em;padding:3px 10px;cursor:pointer}
+  .sample{color:var(--pu)}
+  @media (max-height:260px){.leg,.bar{display:none}}
+  body.top .w{padding-bottom:36px}
+
+</style>
+</head>
+<body>
+<button class="lb-tg" id="lbTg" aria-label="Switch light or dark" title="Theme: auto">
+  <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+</button><span class="lb-toast" id="lbToast"></span>
+<script>
+/* Libellus theme system */
+(function(){
+  var q=new URLSearchParams(location.search),B=document.body,K="libellus.theme";
+  var url=(q.get("theme")||"auto").toLowerCase(); if(url==="parchment")url="light";
+  if(url==="clear"){url="auto";B.classList.add("bg-clear")}
+  var bg=(q.get("bg")||"").toLowerCase(); if(bg==="notion"||bg==="clear")B.classList.add("bg-"+bg);
+  var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:true};
+  function stored(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function mode(){var s=stored();return(s==="auto"||s==="dark"||s==="light")?s:(url==="dark"||url==="light"?url:"auto")}
+  function apply(){var m=mode(),dark=m==="dark"||(m==="auto"&&mq.matches);
+    B.classList.toggle("light",!dark);var t=document.getElementById("lbTg");if(t)t.title="Theme: "+m;
+    if(window.onLibellusTheme)window.onLibellusTheme(dark)}
+  apply();
+  try{mq.addEventListener("change",apply)}catch(e){try{mq.addListener(apply)}catch(e2){}}
+  addEventListener("storage",function(e){if(e.key===K)apply()});
+  var tt;document.getElementById("lbTg").onclick=function(e){e.stopPropagation();
+    var order=["auto","dark","light"],next=order[(order.indexOf(mode())+1)%3];
+    try{localStorage.setItem(K,next)}catch(err){url=next}
+    apply();var el=document.getElementById("lbToast");
+    el.textContent=next==="auto"?"auto · follows your setting":next;el.classList.add("on");
+    clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},1400)};
+})();
+</script>
+<script>try{if(window.self===window.top)document.body.classList.add("top")}catch(e){}</script>
+
+<div class="w">
+  <div class="head"><span class="latin">Speculum</span><span class="sub"><span id="sub"></span> <button class="tools2" id="tools" title="Paste your cards">✎</button></span></div>
+  <svg id="g" viewBox="0 0 141 68" role="img" aria-label="How often each card has come up"></svg>
+  <div class="top3" id="top3"></div>
+  <div class="bar" id="bar"></div>
+  <div class="leg" id="leg"></div>
+</div>
+<div class="pane" id="pane">
+  <p>Paste the cards from your Reading log: in Notion, select the Cards (and Reversed) cells and copy. One reading per line is fine; write (R) after a reversed card. Your list stays in this browser.</p>
+  <textarea id="ta" spellcheck="false" placeholder="The Moon, Three of Cups, Ace of Swords (R)&#10;The Hermit, Five of Pentacles"></textarea>
+  <div class="row"><button id="clr">Clear</button><button id="smp">Sample</button><button id="sav">Save</button></div>
+</div>
+
+<div class="cta"><a href="https://libellus.gumroad.com/l/mqhanz?utm_source=speculum&utm_medium=tool" target="_blank" rel="noopener">Libellus · the full grimoire for Notion →</a></div>
+
+<script>
+
+(function(){
+  var $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search), K="libellus.speculum", NS="http://www.w3.org/2000/svg";
+  var MAJ=["The Fool","The Magician","The High Priestess","The Empress","The Emperor","The Hierophant","The Lovers","The Chariot","Strength","The Hermit","Wheel of Fortune","Justice","The Hanged Man","Death","Temperance","The Devil","The Tower","The Star","The Moon","The Sun","Judgement","The World"];
+  var RN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+  var SUITS=["Wands","Cups","Swords","Pentacles"], RANK=["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"], RS=["A","2","3","4","5","6","7","8","9","10","P","Kn","Q","K"];
+  var COL=["var(--gold)","var(--ox)","var(--ve)","var(--pu)","var(--mo)"], GROUP=["Major","Wands","Cups","Swords","Pentacles"];
+  var NAMES=MAJ.slice(); SUITS.forEach(function(s){RANK.forEach(function(r){NAMES.push(r+" of "+s)})});
+  var NUMW={"1":"ace","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten"};
+  function norm(s){return s.toLowerCase().replace(/^the\s+/,"").replace(/judgment/,"judgement").replace(/coins|disks/,"pentacles").replace(/\s+/g," ").trim()}
+  var IDX={}; NAMES.forEach(function(n,i){IDX[norm(n)]=i});
+  function parse(txt){
+    var counts=new Array(78).fill(0), rev=0, total=0, lines=txt.split(/\n+/).filter(function(l){return l.trim()}).length;
+    txt.split(/[\n,;|]+/).forEach(function(tok){var t=tok.trim();if(!t)return;var r=/\((r|rx|rev|reversed)\)|\breversed\b|℞|\brx\b/i.test(t);
+      t=t.replace(/\((r|rx|rev|reversed)\)|\breversed\b|℞|\brx\b|[↓*]/ig,"").trim();var n=norm(t).replace(/^(\d+) of/,function(m,d){return (NUMW[d]||d)+" of"});
+      var i=IDX[n];if(i===undefined)return;counts[i]++;total++;if(r)rev++});
+    return {c:counts,rev:rev,total:total,readings:lines};
+  }
+  var SAMPLE="The Moon, Three of Cups, Ace of Swords (R)\nThe Hermit, Five of Pentacles, The Star\nThe Moon, Two of Cups, Knight of Wands\nTemperance, The Moon (R), Page of Swords\nEight of Cups, Queen of Cups, The Hermit\nThree of Cups, The Moon, Ace of Wands\nThe Tower (R), Six of Swords, The Star\nTwo of Cups, Four of Pentacles, Justice\nThe Hermit, Nine of Cups, Seven of Wands (R)\nPage of Cups, The High Priestess, Ten of Swords (R)\nThe Moon, Ace of Cups, Three of Cups\nThe Empress, Six of Wands, The Hermit\nKing of Pentacles, Two of Swords (R), The Star\nThe Moon, Death, Ace of Cups";
+  function stored(){try{return localStorage.getItem(K)}catch(e){return null}}
+  var g=$("g");
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||g).appendChild(e);return e}
+  function draw(txt,isSample,animate){
+    var d=parse(txt), max=Math.max.apply(null,d.c)||1; g.innerHTML="";
+    for(var i=0;i<78;i++){var col=i<22?i%11:(i-22)%14,row=i<22?Math.floor(i/11):2+Math.floor((i-22)/14),x=i<22?1+col*12.75:1+col*10,y=1+row*11;
+      var grp=i<22?0:1+Math.floor((i-22)/14), n=d.c[i], f=n?0.35+0.65*n/max:0;
+      var gg=el("g",{class:"c"+(f>0.7?" hot":"")}); var t=el("title",{},gg); t.textContent=NAMES[i]+(n?" · "+n+"×":"");
+      var r=el("rect",{x:x,y:y,width:i<22?11.4:8.8,height:10,rx:.8,fill:COL[grp],"fill-opacity":animate?0:(n?f:(document.body.classList.contains('light')?0.12:0.06))},gg);
+      if(animate)(function(r,v,dl){setTimeout(function(){r.setAttribute("fill-opacity",v)},dl)})(r,n?f:(document.body.classList.contains('light')?0.12:0.06),40+i*22);
+      
+    }
+    var order=d.c.map(function(v,i){return [v,i]}).sort(function(a,b){return b[0]-a[0]}).filter(function(x){return x[0]});
+    $("sub").innerHTML=(isSample?"<span class=sample>sample · </span>":"")+d.total+" cards"+(d.readings?" · "+d.readings+" readings":"");
+    $("top3").innerHTML=order.length?"Most drawn: <b>"+NAMES[order[0][1]]+"</b> ×"+order[0][0]+(order[1]?" · "+NAMES[order[1][1]]+" ×"+order[1][0]:"")+(d.total?" · reversed "+Math.round(d.rev/d.total*100)+"%":""):"Paste your cards to see what keeps finding you.";
+    var gs=[0,0,0,0,0];d.c.forEach(function(v,i){gs[i<22?0:1+Math.floor((i-22)/14)]+=v});
+    $("bar").innerHTML=gs.map(function(v,j){return '<span style="width:'+(d.total?v/d.total*100:0)+'%;background:'+COL[j]+'"></span>'}).join("");
+    $("leg").innerHTML=gs.map(function(v,j){return '<span><i style="background:'+COL[j]+'"></i>'+GROUP[j]+" "+(d.total?Math.round(v/d.total*100):0)+"%</span>"}).join("");
+  }
+  function render(anim){var s=stored();if(s&&s.trim())draw(s,false,anim);else draw(SAMPLE,true,anim)}
+  $("tools").onclick=function(){$("ta").value=stored()||"";$("pane").classList.add("on");$("ta").focus()};
+  $("sav").onclick=function(){try{localStorage.setItem(K,$("ta").value)}catch(e){}$("pane").classList.remove("on");render(true)};
+  $("clr").onclick=function(){$("ta").value=""};
+  $("smp").onclick=function(){$("ta").value=SAMPLE};
+  addEventListener("storage",function(e){if(e.key===K)render(false)});
+  if(q.get("demo")==="1"){render(true);setInterval(function(){render(true)},5200)} else render(true);
+  try{if(typeof window.onLibellusTheme!=="function")window.onLibellusTheme=function(){}}catch(e){}
+})();
+
+</script>
+</body>
+</html>
