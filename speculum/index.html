@@ -35,6 +35,8 @@
   /* jewel accents (v1.3): oxblood, royal purple, verdigris, moss */
   :root{--ox:#A4483A;--pu:#8E6BAE;--ve:#5E9C90;--mo:#8A9A5B}
   body.light{--ox:#7A2E22;--pu:#4B2A5C;--ve:#3E6B63;--mo:#4E5A34}
+  /* stronger muted text (contrast) */
+  :root{--dim:rgba(239,230,210,.64)} body.light{--dim:rgba(42,30,20,.70)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -44,7 +46,7 @@
   .cta a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--faint)}
   body.top .cta{display:block}
 
-  .w{height:100%;display:flex;flex-direction:column;justify-content:center;gap:min(1.3vh,6px);padding:10px 12px}
+  .w{height:100%;display:flex;flex-direction:column;justify-content:flex-start;padding-top:14px!important;gap:min(1.3vh,6px);padding:10px 12px}
   .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;white-space:nowrap}
   .latin{font-size:clamp(12px,3.8vw,16px);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
   .sub{font-style:italic;font-size:clamp(11px,3.3vw,14px);color:var(--dim)}
@@ -60,6 +62,7 @@
   .leg i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:middle}
   :root{--gold:#C8963E} body.light{--gold:#9A6B1F}
   body.top .tools{bottom:30px}
+  .tools2{background:none;border:0;color:var(--accent);font:inherit;font-style:normal;cursor:pointer;margin-left:4px}
   .tools{position:fixed;left:8px;bottom:6px;font:italic 12px "Cormorant Garamond",serif;color:var(--dim);cursor:pointer;opacity:.0;transition:opacity .25s;background:none;border:0}
   body:hover .tools{opacity:.7} @media (hover:none){.tools{opacity:.5}}
   .pane{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;gap:6px;padding:12px;z-index:10}
@@ -105,13 +108,12 @@
 <script>try{if(window.self===window.top)document.body.classList.add("top")}catch(e){}</script>
 
 <div class="w">
-  <div class="head"><span class="latin">Speculum</span><span class="sub" id="sub"></span></div>
-  <svg id="g" viewBox="0 0 141 62" role="img" aria-label="How often each card has come up"></svg>
+  <div class="head"><span class="latin">Speculum</span><span class="sub"><span id="sub"></span> <button class="tools2" id="tools" title="Paste your cards">✎</button></span></div>
+  <svg id="g" viewBox="0 0 141 68" role="img" aria-label="How often each card has come up"></svg>
   <div class="top3" id="top3"></div>
   <div class="bar" id="bar"></div>
   <div class="leg" id="leg"></div>
 </div>
-<button class="tools" id="tools">✎ your cards</button>
 <div class="pane" id="pane">
   <p>Paste the cards from your Reading log: in Notion, select the Cards (and Reversed) cells and copy. One reading per line is fine; write (R) after a reversed card. Your list stays in this browser.</p>
   <textarea id="ta" spellcheck="false" placeholder="The Moon, Three of Cups, Ace of Swords (R)&#10;The Hermit, Five of Pentacles"></textarea>
@@ -145,12 +147,12 @@
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||g).appendChild(e);return e}
   function draw(txt,isSample,animate){
     var d=parse(txt), max=Math.max.apply(null,d.c)||1; g.innerHTML="";
-    for(var i=0;i<78;i++){var col=i<22?i%14:(i-22)%14,row=i<22?Math.floor(i/14):2+Math.floor((i-22)/14),x=1+col*10,y=1+row*10.2;
-      var grp=i<22?0:1+Math.floor((i-22)/14), n=d.c[i], f=n?0.25+0.75*n/max:0;
+    for(var i=0;i<78;i++){var col=i<22?i%11:(i-22)%14,row=i<22?Math.floor(i/11):2+Math.floor((i-22)/14),x=i<22?1+col*12.75:1+col*10,y=1+row*11;
+      var grp=i<22?0:1+Math.floor((i-22)/14), n=d.c[i], f=n?0.35+0.65*n/max:0;
       var gg=el("g",{class:"c"+(f>0.7?" hot":"")}); var t=el("title",{},gg); t.textContent=NAMES[i]+(n?" · "+n+"×":"");
-      var r=el("rect",{x:x,y:y,width:8.4,height:9.2,rx:.8,fill:COL[grp],"fill-opacity":animate?0:(n?f:0.06)},gg);
-      if(animate)(function(r,v,dl){setTimeout(function(){r.setAttribute("fill-opacity",v)},dl)})(r,n?f:0.06,40+i*22);
-      var tx=el("text",{x:x+4.2,y:y+5.6},gg); tx.textContent=i<22?RN[i]:RS[(i-22)%14];
+      var r=el("rect",{x:x,y:y,width:i<22?11.4:8.8,height:10,rx:.8,fill:COL[grp],"fill-opacity":animate?0:(n?f:(document.body.classList.contains('light')?0.12:0.06))},gg);
+      if(animate)(function(r,v,dl){setTimeout(function(){r.setAttribute("fill-opacity",v)},dl)})(r,n?f:(document.body.classList.contains('light')?0.12:0.06),40+i*22);
+      
     }
     var order=d.c.map(function(v,i){return [v,i]}).sort(function(a,b){return b[0]-a[0]}).filter(function(x){return x[0]});
     $("sub").innerHTML=(isSample?"<span class=sample>sample · </span>":"")+d.total+" cards"+(d.readings?" · "+d.readings+" readings":"");

@@ -35,6 +35,8 @@
   /* jewel accents (v1.3): oxblood, royal purple, verdigris, moss */
   :root{--ox:#A4483A;--pu:#8E6BAE;--ve:#5E9C90;--mo:#8A9A5B}
   body.light{--ox:#7A2E22;--pu:#4B2A5C;--ve:#3E6B63;--mo:#4E5A34}
+  /* stronger muted text (contrast) */
+  :root{--dim:rgba(239,230,210,.64)} body.light{--dim:rgba(42,30,20,.70)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -50,12 +52,17 @@
   .sub{font-style:italic;font-size:clamp(11px,3.4vw,14px);color:var(--dim)}
   svg{width:100%;height:auto;display:block;overflow:visible}
   .wd{fill:var(--dim);font-size:5px;font-style:italic;text-anchor:middle}
-  .dn{fill:var(--dim);font-size:3.6px;text-anchor:middle}
+  .dn{fill:var(--dim);font-size:4.4px;text-anchor:start}
   .dark{fill:var(--track)}
-  .lit{fill:var(--ink);opacity:.9}
+  .lit{fill:#EFE6D2;opacity:.92}
+  body.light .dark{fill:#2A231C;opacity:.85}
+  body.light .lit{fill:#F7F0E0;opacity:1}
+  body.light .dark{stroke:#3A2F24;stroke-width:.35}
   .ring{fill:none;stroke:var(--accent);stroke-width:.55}
   .glow{fill:var(--glow)}
-  .full .lit{fill:var(--accent);opacity:1}
+  .full .lit{fill:#C8963E;opacity:1}
+  body.light .full .lit{fill:#EFE6D2}
+  .fring{fill:none;stroke:#C8963E;stroke-width:.9}
   .lbl{font-size:3.8px;text-anchor:middle;fill:var(--accent)}
   .sab{fill:var(--pu)} .sabt{fill:var(--pu);font-size:3.5px;text-anchor:middle;font-style:italic}
   .ecl{fill:none;stroke:var(--ox);stroke-width:.7}
@@ -423,11 +430,11 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       if(isFull)c.classList.add("full");
       if(k===key(now)){el("circle",{cx:cx,cy:cy,r:7.2,class:"glow"},c);el("circle",{cx:cx,cy:cy,r:6.6,class:"ring"},c)}
       moon(c,cx,cy,5,phaseAt(day));
-      var t=el("text",{x:cx+6.5,y:cy-4.2,class:"dn"},c);t.textContent=d;
+      var t=el("text",{x:cx-7.6,y:cy-4.4,class:"dn"},c);t.textContent=d;if(isFull)el("circle",{cx:cx,cy:cy,r:5.9,class:"fring"},c);
       e.forEach(function(x){
         if(x.k==="full"||x.k==="new"){var l=el("text",{x:cx,y:cy+9.2,class:"lbl gly"},c);l.textContent=SIGN[x.s]+VS;
           foot.push((x.k==="full"?"Full":"New")+" Moon in <b>"+SN[x.s]+"</b> · "+x.t.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}))}
-        if(x.k==="sab"){el("circle",{cx:cx-6.2,cy:cy-4.6,r:1.3,class:"sab"},c);var s=el("text",{x:cx,y:cy+(e.some(function(z){return z.k==="full"||z.k==="new"})?12.6:9.2),class:"sabt"},c);s.textContent=x.n;
+        if(x.k==="sab"){var s=el("text",{x:cx,y:cy+(e.some(function(z){return z.k==="full"||z.k==="new"})?12.6:9.2),class:"sabt"},c);s.textContent="✦ "+x.n;
           foot.push("<span class=s>"+x.n+"</span> · "+x.t.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}))}
         if(x.k==="ecl"){el("circle",{cx:cx,cy:cy,r:6.1,class:"ecl"},c);foot.push("<span class=e>"+(x.kind.charAt(0).toUpperCase()+x.kind.slice(1))+" "+x.x+" eclipse</span>")}
       });
@@ -445,10 +452,10 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
         var c=el("g",{class:"cell"+(k===key(now)?" today":""),style:"animation-delay:"+((m*31+d)*6)+"ms"});
         if(e.some(function(x){return x.k==="full"}))c.classList.add("full");
         moon(c,cx,cy,1.45,phaseAt(day));
-        if(k===key(now))el("circle",{cx:cx,cy:cy,r:2.05,class:"ring"},c);
+        if(k===key(now))el("circle",{cx:cx,cy:cy,r:2.05,class:"ring"},c);if(e.some(function(x){return x.k==="full"}))el("circle",{cx:cx,cy:cy,r:1.75,class:"fring",style:"stroke-width:.45"},c);
         e.forEach(function(x){if(x.k==="sab")el("circle",{cx:cx,cy:cy-2.5,r:.5,class:"sab"},c);if(x.k==="ecl")el("circle",{cx:cx,cy:cy,r:1.95,class:"ecl"},c)});
       }}
-    $("foot").innerHTML="<span>full moons coloured</span><span class=s>sabbats in violet</span><span class=e>eclipses ringed</span>";
+    $("foot").innerHTML="<span><span style=\"color:#C8963E\">●</span> full moons</span><span class=s>● sabbats</span><span class=e>◯ eclipses</span>";
   }
   function draw(){g.innerHTML="";document.body.classList.add("draw");(mode==="year"?drawYear:drawMonth)()}
   draw(); var lastDay=key(new Date());

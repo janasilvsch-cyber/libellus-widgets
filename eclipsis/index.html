@@ -35,6 +35,8 @@
   /* jewel accents (v1.3): oxblood, royal purple, verdigris, moss */
   :root{--ox:#A4483A;--pu:#8E6BAE;--ve:#5E9C90;--mo:#8A9A5B}
   body.light{--ox:#7A2E22;--pu:#4B2A5C;--ve:#3E6B63;--mo:#4E5A34}
+  /* stronger muted text (contrast) */
+  :root{--dim:rgba(239,230,210,.64)} body.light{--dim:rgba(42,30,20,.70)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -47,14 +49,14 @@
   .w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(1.3vh,6px);padding:10px 12px}
   .latin{font-size:clamp(11px,3.4vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center}
   svg.dial{height:min(42vh,190px);width:auto;overflow:visible}
-  .tick{stroke:var(--faint);stroke-width:.5} .tick.on{stroke:var(--accent)}
+  .tick{stroke:var(--dim);stroke-width:.5;opacity:.6} .tick.on{stroke:var(--accent)}
   .arc{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;transition:stroke-dasharray 1.2s ease}
   .what{font-size:clamp(16px,5.2vw,24px);line-height:1.1;text-align:center}
   .when{font-style:italic;font-size:clamp(11px,3.4vw,14px);color:var(--dim);text-align:center}
   .cd{font-size:clamp(20px,7.4vw,34px);letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1}
   .cd small{font-size:.5em;color:var(--dim);margin:0 .28em 0 .06em;font-style:italic}
   .dots{display:flex;gap:6px} .dots i{width:5px;height:5px;border-radius:50%;background:var(--faint);cursor:pointer} .dots i.on{background:var(--accent)}
-  .voc{margin-top:2px;font-size:clamp(11px,3.3vw,13.5px);color:var(--dim);text-align:center;border-top:1px solid var(--faint);padding-top:5px;width:min(100%,360px)}
+  .voc{margin-top:2px;font-size:clamp(12px,3.5vw,14px);color:var(--dim);text-align:center;border-top:1px solid var(--faint);padding-top:5px;width:min(100%,360px)}
   .voc b{font-weight:500;color:var(--ink)} .voc .v{color:var(--pu);font-style:italic}
   .fade{transition:opacity .45s} .fade.out{opacity:0}
   @media (max-height:300px){.voc{display:none} svg.dial{height:34vh}}
