@@ -62,7 +62,7 @@
   .leg i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:middle}
   :root{--gold:#C8963E} body.light{--gold:#9A6B1F}
   body.top .tools{bottom:30px}
-  .tools2{background:none;border:0;color:var(--accent);font:inherit;font-style:normal;cursor:pointer;margin-left:4px}
+  .tools2{background:none;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:3px;color:var(--accent);font:italic 13px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:0;text-transform:none;cursor:pointer;margin-left:10px;padding:3px 7px;vertical-align:middle}.tools2:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}@media (max-width:300px){.tools2 .tl{display:none}}
   .tools{position:fixed;left:8px;bottom:6px;font:italic 12px "Cormorant Garamond",serif;color:var(--dim);cursor:pointer;opacity:.0;transition:opacity .25s;background:none;border:0}
   body:hover .tools{opacity:.7} @media (hover:none){.tools{opacity:.5}}
   .pane{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;gap:6px;padding:12px;z-index:10}
@@ -108,7 +108,7 @@
 <script>try{if(window.self===window.top)document.body.classList.add("top")}catch(e){}</script>
 
 <div class="w">
-  <div class="head"><span class="latin">Speculum</span><span class="sub"><span id="sub"></span> <button class="tools2" id="tools" title="Paste your cards">✎</button></span></div>
+  <div class="head"><span class="latin">Speculum <button class="tools2" id="tools" title="Paste your cards from the Reading log">✎ <span class="tl">your readings</span></button></span><span class="sub"><span id="sub"></span></span></div>
   <svg id="g" viewBox="0 0 141 68" role="img" aria-label="How often each card has come up"></svg>
   <div class="top3" id="top3"></div>
   <div class="bar" id="bar"></div>
