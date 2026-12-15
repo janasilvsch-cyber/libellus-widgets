@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anni Arcanum · Libellus</title>
+<script>/* Libellus time shim: ?at=2026-12-20T12:30 */(function(){try{var a=new URLSearchParams(location.search).get("at");if(!a)return;var D=Date,off=new D(a).getTime()-D.now();if(isNaN(off))return;function N(){var x=[].slice.call(arguments);if(!(this instanceof N))return new D(D.now()+off).toString();return x.length?new(Function.prototype.bind.apply(D,[null].concat(x))):new D(D.now()+off)}N.prototype=D.prototype;N.now=function(){return D.now()+off};N.UTC=D.UTC;N.parse=D.parse;window.Date=N}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+  /* Anni Arcanum: your tarot card of the year from your birthday (birth month + day + year digits, reduced to a Major Arcanum; 22 = The Fool). ?year=2027 · ?demo=1 · ?at= . The birthday stays in this browser (localStorage + #hash); nothing is sent anywhere. */
+
+  /* ---- Libellus theme system (shared by every widget) ----
+     Default is AUTO: follows the viewer's light/dark setting (prefers-color-scheme).
+     URL: ?theme=auto|dark|light (parchment = light)   ?bg=card (default) | notion | clear
+     A small ◐ button in the corner cycles Auto → Dark → Light; the choice is remembered on that
+     device and shared live by every Libellus widget on the page. */
+  :root{--bg:#14100C;--ink:#EFE6D2;--dim:rgba(239,230,210,.48);--faint:rgba(239,230,210,.16);
+    --accent:#C8963E;--track:rgba(239,230,210,.10);--btn:rgba(239,230,210,.06);--btnh:rgba(200,150,62,.18);--glow:rgba(200,150,62,.22)}
+  body.light{--bg:#EFE6D2;--ink:#2A1E14;--dim:rgba(42,30,20,.52);--faint:rgba(42,30,20,.16);
+    --accent:#7A2E22;--track:rgba(42,30,20,.12);--btn:rgba(42,30,20,.05);--btnh:rgba(122,46,34,.12);--glow:rgba(122,46,34,.10)}
+  body.bg-notion{--bg:#191919} body.bg-notion.light{--bg:#FFFFFF}
+  body.bg-clear{--bg:transparent}
+  body{transition:background-color .35s,color .35s}
+  .lb-tg{position:fixed;right:6px;bottom:6px;width:20px;height:20px;border:0;padding:0;background:none;cursor:pointer;
+    color:var(--ink);opacity:0;transition:opacity .25s;z-index:9;display:flex;align-items:center;justify-content:center}
+  body:hover .lb-tg{opacity:.32} .lb-tg:hover,.lb-tg:focus-visible{opacity:.85!important;outline:none}
+  @media (hover:none){.lb-tg{opacity:.22}}
+  .lb-tg svg{width:13px;height:13px}
+  .lb-toast{position:fixed;right:30px;bottom:8px;font:italic 12px/1 "Cormorant Garamond",Georgia,serif;color:var(--dim);
+    opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .lb-toast.on{opacity:1}
+
+  /* jewel accents (v1.3): oxblood, royal purple, verdigris, moss */
+  :root{--ox:#A4483A;--pu:#8E6BAE;--ve:#5E9C90;--mo:#8A9A5B}
+  body.light{--ox:#7A2E22;--pu:#4B2A5C;--ve:#3E6B63;--mo:#4E5A34}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Garamond,Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .gly{font-family:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol",serif;font-style:normal}
+  .cta{display:none;position:fixed;left:0;right:0;bottom:8px;text-align:center;font:italic 14px/1.2 "Cormorant Garamond",Georgia,serif}
+  .cta a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--faint)}
+  body.top .cta{display:block}
+
+  .w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(1.6vh,8px);padding:10px 12px 14px}
+  .latin{font-size:clamp(11px,3.4vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .stage{perspective:900px;height:min(52vh,330px);aspect-ratio:.58;cursor:pointer;outline:none;position:relative}
+  .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+  .card.open{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden}
+  .back{background:var(--bg);border:1px solid var(--accent);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--faint),0 8px 30px var(--glow)}
+  .back svg{width:100%;height:100%}
+  .front{transform:rotateY(180deg);background:#e9dfc8;box-shadow:0 8px 34px var(--glow)}
+  .front img{width:100%;height:100%;object-fit:cover;display:block}
+  .shuffle .card{animation:shuf .7s ease-in-out 2}
+  @keyframes shuf{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(-7%) rotate(-4deg)}70%{transform:translateX(7%) rotate(4deg)}}
+  .name{font-size:clamp(17px,5.6vw,26px);line-height:1.1;text-align:center}
+  .theme{font-style:italic;font-size:clamp(12px,3.7vw,15.5px);color:var(--dim);text-align:center;max-width:34ch;line-height:1.3;min-height:2.6em}
+  .math{font-size:clamp(11px,3.3vw,13.5px);color:var(--ink);opacity:.8;letter-spacing:.04em;text-align:center;min-height:1.3em}
+  .math b{color:var(--accent);font-weight:500}
+  .form{display:flex;gap:6px;align-items:center;font-size:clamp(12px,3.6vw,15px)}
+  .form label{font-style:italic;color:var(--dim)}
+  select,button.go{background:var(--btn);color:var(--ink);border:1px solid var(--faint);border-radius:3px;font:inherit;padding:3px 6px;outline:none}
+  select:focus,button.go:hover{border-color:var(--accent)}
+  button.go{cursor:pointer;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-size:.85em}
+  .note{font-size:clamp(10px,3vw,12px);color:var(--dim);font-style:italic;text-align:center}
+  .note .pu{color:var(--pu);font-style:normal}
+  @media (max-height:330px){.theme,.note{display:none}.stage{height:46vh}}
+  @media (max-height:250px){.math{display:none}}
+  body.top .w{padding-bottom:40px}
+  .front{background:#e9dfc8 center/cover}
+
+</style>
+</head>
+<body>
+<button class="lb-tg" id="lbTg" aria-label="Switch light or dark" title="Theme: auto">
+  <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+</button><span class="lb-toast" id="lbToast"></span>
+<script>
+/* Libellus theme system */
+(function(){
+  var q=new URLSearchParams(location.search),B=document.body,K="libellus.theme";
+  var url=(q.get("theme")||"auto").toLowerCase(); if(url==="parchment")url="light";
+  if(url==="clear"){url="auto";B.classList.add("bg-clear")}
+  var bg=(q.get("bg")||"").toLowerCase(); if(bg==="notion"||bg==="clear")B.classList.add("bg-"+bg);
+  var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:true};
+  function stored(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function mode(){var s=stored();return(s==="auto"||s==="dark"||s==="light")?s:(url==="dark"||url==="light"?url:"auto")}
+  function apply(){var m=mode(),dark=m==="dark"||(m==="auto"&&mq.matches);
+    B.classList.toggle("light",!dark);var t=document.getElementById("lbTg");if(t)t.title="Theme: "+m;
+    if(window.onLibellusTheme)window.onLibellusTheme(dark)}
+  apply();
+  try{mq.addEventListener("change",apply)}catch(e){try{mq.addListener(apply)}catch(e2){}}
+  addEventListener("storage",function(e){if(e.key===K)apply()});
+  var tt;document.getElementById("lbTg").onclick=function(e){e.stopPropagation();
+    var order=["auto","dark","light"],next=order[(order.indexOf(mode())+1)%3];
+    try{localStorage.setItem(K,next)}catch(err){url=next}
+    apply();var el=document.getElementById("lbToast");
+    el.textContent=next==="auto"?"auto · follows your setting":next;el.classList.add("on");
+    clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},1400)};
+})();
+</script>
+<script>try{if(window.self===window.top)document.body.classList.add("top")}catch(e){}</script>
+
+<div class="w">
+  <div class="latin" id="latin">Anni Arcanum · MMXXVII</div>
+  <div class="stage" id="stage" tabindex="0" role="button" aria-label="Your card of the year">
+    <div class="card" id="card">
+      <div class="face back">
+        <svg viewBox="0 0 100 172" aria-hidden="true">
+          <rect x="6" y="6" width="88" height="160" fill="none" stroke="var(--accent)" stroke-width=".6"/>
+          <rect x="10" y="10" width="80" height="152" fill="none" stroke="var(--accent)" stroke-width=".3" opacity=".6"/>
+          <g transform="translate(50 82)" fill="none" stroke="var(--accent)" stroke-width=".6">
+            <circle r="21"/><circle r="15" opacity=".6"/>
+            <path d="M0-21 18.2 10.5-18.2 10.5Z"/><path d="M0 21-18.2-10.5 18.2-10.5Z"/>
+            <circle r="3" fill="var(--accent)"/>
+          </g>
+          <text x="50" y="134" text-anchor="middle" fill="var(--accent)" font-size="6.4" letter-spacing="2.4" font-family="Cormorant Garamond,serif">MMXXVII</text>
+          <circle cx="50" cy="22" r="1.2" fill="var(--pu)"/><circle cx="50" cy="150" r="1.2" fill="var(--pu)"/>
+        </svg>
+      </div>
+      <div class="face front"><img id="img" alt=""></div>
+    </div>
+  </div>
+  <div class="name" id="name">Your card of the year</div>
+  <div class="math" id="math"></div>
+  <div class="theme" id="theme">Enter your birthday and turn the card.</div>
+  <div class="form">
+    <label for="mo">born</label>
+    <select id="mo" aria-label="Month"></select>
+    <select id="dy" aria-label="Day"></select>
+    <button class="go" id="go">Reveal</button>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+
+<div class="cta"><a href="https://libellus.gumroad.com/l/mqhanz?utm_source=anni&utm_medium=tool" target="_blank" rel="noopener">Libellus · the full grimoire for Notion →</a></div>
+
+<script>
+
+(function(){
+  var $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search), K="libellus.anni";
+  var MAJ=["The Fool","The Magician","The High Priestess","The Empress","The Emperor","The Hierophant","The Lovers","The Chariot","Strength","The Hermit","Wheel of Fortune","Justice","The Hanged Man","Death","Temperance","The Devil","The Tower","The Star","The Moon","The Sun","Judgement","The World"];
+  var FILE=["Fool","Magician","High Priestess","Empress","Emperor","Hierophant","Lovers","Chariot","Strength","Hermit","Wheel of Fortune","Justice","Hanged Man","Death","Temperance","Devil","Tower","Star","Moon","Sun","Judgement","World"];
+  var NUM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+  var THEME=[
+    "A year for beginnings you can't fully plan. Pack light and say yes to the first step.",
+    "A year of making. Everything you need is on the table; name the aim and use your tools.",
+    "A year of listening inward. Study, keep counsel, trust what you know before you can explain it.",
+    "A year of growth through care. Tend what you want to flourish, your body and home included.",
+    "A year for building the frame: routines, boundaries and a structure that holds you up.",
+    "A year of learning from a lineage. Find a teacher, a practice or a ritual worth keeping.",
+    "A year of choices made from the heart. Bring your life in line with what you value.",
+    "A year of momentum. Pick a direction, take the reins and keep both horses moving.",
+    "A year of quiet courage. Meet the wild thing with patience, not force.",
+    "A year of solitude that teaches. Step back, carry your own lamp, go deeper rather than wider.",
+    "A year of turning. Cycles complete and luck shifts; ride the change instead of bracing.",
+    "A year of clear accounts. Honest decisions, fair dealings and consequences that finally land.",
+    "A year of useful pauses. Stop pushing for a while and the whole picture turns over.",
+    "A year of endings that make room. Let what is finished go cleanly.",
+    "A year of the middle path. Blend, slow down, find the right measure.",
+    "A year for looking at what holds you, and noticing the chains were looser than they seemed.",
+    "A year when false foundations fall. It shakes, then it clears, then you rebuild truer.",
+    "A year of renewal after a hard stretch. Hope, healing and work you're proud of.",
+    "A year of dreams and half-light. Trust instinct while the path is still unclear.",
+    "A year in the light: joy, success and being seen. Let yourself enjoy it.",
+    "A year of answering a call. Review the past honestly and rise to what's next.",
+    "A year of completion. A long cycle closes; celebrate it and get ready for the next."];
+  var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var now=new Date(), YEAR=parseInt(q.get("year"))||(now.getMonth()>=11?now.getFullYear()+1:now.getFullYear());
+  function roman(n){var v=[1000,900,500,400,100,90,50,40,10,9,5,4,1],s=["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"],o="";for(var i=0;i<13;i++)while(n>=v[i]){o+=s[i];n-=v[i]}return o}
+  function src(i){return "cards/T"+(i<10?"0":"")+i+".jpg"}
+  function digits(s){return String(s).split("").map(Number)}
+  function reduce(n){var steps=[n];while(n>22){n=digits(n).reduce(function(a,b){return a+b},0);steps.push(n)}return {card:n===22?0:n,steps:steps}}
+  function calc(m,d){var ds=digits(m).concat(digits(d)).concat(digits(YEAR));var sum=ds.reduce(function(a,b){return a+b},0);var r=reduce(sum);r.ds=ds;return r}
+  var collective=reduce(digits(YEAR).reduce(function(a,b){return a+b},0)).card;
+  $("latin").textContent="Anni Arcanum · "+roman(YEAR);
+  document.querySelector(".back text").textContent=roman(YEAR);
+  $("note").innerHTML="The collective card of "+YEAR+" is <span class=\"pu\">"+MAJ[collective]+" ("+NUM[collective]+")</span> · Rider–Waite–Smith numbering";
+  // selects
+  MON.forEach(function(n,i){var o=document.createElement("option");o.value=i+1;o.textContent=n;$("mo").appendChild(o)});
+  function fillDays(){var m=+$("mo").value,keep=+$("dy").value||1,len=new Date(2024,m,0).getDate();$("dy").innerHTML="";for(var d=1;d<=len;d++){var o=document.createElement("option");o.value=d;o.textContent=d;$("dy").appendChild(o)}$("dy").value=Math.min(keep,len)}
+  $("mo").onchange=function(){fillDays();reset()}; $("dy").onchange=reset;
+  var open=false, img=new Image();
+  function reset(){if(!open)return;open=false;$("card").classList.remove("open");$("name").textContent="Your card of the year";$("math").textContent="";$("theme").textContent="Turn the card again.";}
+  function reveal(m,d,store){
+    var r=calc(m,d);
+    if(store){try{localStorage.setItem(K,m+"-"+d)}catch(e){}history.replaceState(null,"","#"+m+"-"+d)}
+    $("img").src=src(r.card);$("img").alt=MAJ[r.card];
+    var st=$("stage");st.classList.add("shuffle");
+    $("math").innerHTML="";
+    setTimeout(function(){st.classList.remove("shuffle");
+      var eq=r.ds.join(" + ")+" = "+r.steps[0];
+      for(var i=1;i<r.steps.length;i++)eq+=" → "+r.steps[i];
+      if(r.steps[r.steps.length-1]===22)eq+=" → 0";
+      $("math").innerHTML=eq+" · <b>"+NUM[r.card]+"</b>";
+      setTimeout(function(){$("card").classList.add("open");open=true;
+        setTimeout(function(){$("name").textContent=MAJ[r.card]+" · "+NUM[r.card];$("theme").textContent=THEME[r.card]},500)},450);
+    },1400);
+  }
+  $("go").onclick=function(){reveal(+$("mo").value,+$("dy").value,true)};
+  $("stage").onclick=function(){if(!open)reveal(+$("mo").value,+$("dy").value,true)};
+  $("stage").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("stage").onclick()}};
+  // restore
+  var saved=(location.hash.slice(1)||(function(){try{return localStorage.getItem(K)}catch(e){return null}})()||"").split("-");
+  if(saved.length===2&&+saved[0]){ $("mo").value=+saved[0]; fillDays(); $("dy").value=+saved[1]; } else { $("mo").value=1; fillDays(); }
+  if(q.get("demo")==="1"){
+    var S=[[3,14],[9,2],[11,23],[6,7],[1,30]],k=0;
+    (function loop(){var p=S[k++%S.length];$("mo").value=p[0];fillDays();$("dy").value=p[1];
+      $("card").classList.remove("open");open=false;$("name").textContent="Your card of the year";$("theme").textContent="";
+      setTimeout(function(){reveal(p[0],p[1],false)},600);setTimeout(loop,7600)})();
+  } else if(saved.length===2&&+saved[0]) { setTimeout(function(){reveal(+saved[0],+saved[1],false)},300) }
+})();
+
+</script>
+</body>
+</html>

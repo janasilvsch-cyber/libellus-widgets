@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sigillum · Libellus</title>
+<script>/* Libellus time shim: ?at=2026-12-20T12:30 */(function(){try{var a=new URLSearchParams(location.search).get("at");if(!a)return;var D=Date,off=new D(a).getTime()-D.now();if(isNaN(off))return;function N(){var x=[].slice.call(arguments);if(!(this instanceof N))return new D(D.now()+off).toString();return x.length?new(Function.prototype.bind.apply(D,[null].concat(x))):new D(D.now()+off)}N.prototype=D.prototype;N.now=function(){return D.now()+off};N.UTC=D.UTC;N.parse=D.parse;window.Date=N}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
@@ -171,6 +172,7 @@
   txt.addEventListener("input",function(){save({t:txt.value,sq:sq});clearTimeout(tmr);tmr=setTimeout(function(){draw(true)},450)});
   $("sq").addEventListener("click",function(){sq=ORDER[(ORDER.indexOf(sq)+1)%3];save({t:txt.value,sq:sq});setSq();draw(true)});
   window.onLibellusTheme=function(){};
+  if(q.get("demo")==="1"){var DS=[["I pass my exam","mars"],["My plan works out","jupiter"],["My current initiatives lead to monetary success","saturn"]],di=0;(function loop(){var p=DS[di++%DS.length];sq=p[1];setSq();txt.value="";draw(false);var i=0,iv=setInterval(function(){txt.value=p[0].slice(0,++i);if(i>=p[0].length){clearInterval(iv);draw(true)}},65);setTimeout(loop,p[0].length*65+4600)})()}
   $("save").addEventListener("click",function(){
     // copy the SVG with the theme colours written in, draw it on a canvas, download a PNG
     var cs=getComputedStyle(document.body), clone=svg.cloneNode(true), map={".ring":["stroke","--dim"],".ring.f":["stroke","--faint"],".cell":["stroke","--faint"],".num":["fill","--ink"],".rim":["fill","--accent"],".sig":["stroke","--accent"],".sigdot":["stroke","--accent"]};
