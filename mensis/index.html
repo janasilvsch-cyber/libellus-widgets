@@ -410,7 +410,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     try{var s=A.SearchGlobalSolarEclipse(t0);while(s.peak.date<t1){add(s.peak.date,{k:"ecl",x:"solar",kind:s.kind});s=A.NextGlobalSolarEclipse(s.peak)}}catch(x){}
     for(var y=y0;y<=y1;y++){
       [[270,"Yule"],[0,"Ostara"],[90,"Litha"],[180,"Mabon"]].forEach(function(p){var st=new Date(y,0,1);var t=A.SearchSunLongitude(p[0],st,366);if(t&&t.date>=t0&&t.date<t1)add(t.date,{k:"sab",n:p[1],t:t.date})});
-      [[0,1,"Imbolc"],[4,1,"Beltane"],[7,1,"Lughnasadh"],[9,31,"Samhain"]].forEach(function(p){var d=new Date(y,p[0],p[1],12);if(d>=t0&&d<t1)add(d,{k:"sab",n:p[2],t:d})});
+      [[1,1,"Imbolc"],[4,1,"Beltane"],[7,1,"Lughnasadh"],[9,31,"Samhain"]].forEach(function(p){var d=new Date(y,p[0],p[1],12);if(d>=t0&&d<t1)add(d,{k:"sab",n:p[2],t:d})});
     }
     return ev;
   }
