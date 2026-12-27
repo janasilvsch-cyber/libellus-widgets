@@ -1,0 +1,27 @@
+2 days left in 2026. This is the whole year in Notion, one dot for every day.
+
+Twelve rows, one per month, and the red dot is today. It started at the first of January and walked all the way here. There are two empty circles left at the end of the last row.
+
+The widget is called Annus, which is just Latin for year. It does one thing. Every morning the red dot moves one place to the right, and the line underneath tells you how much of the year is behind you and how many days remain. You don't tick anything and you can't fall behind on it.
+
+I like it more than a percentage bar. A bar says 99% and you shrug. Dots make you find things. You can point at the row for March and remember exactly what that month was like. You can see how short February is. You can count the weeks between now and something you're dreading and notice there are more of them than you thought.
+
+A few ways to use a year of dots in the last two days of December:
+Pick five dots from this year that you'd keep. Write the date and one line for each. That's your year in review, and it takes ten minutes.
+Find the row that went badly. Look at how many days it really was.
+Pick one dot in 2027 and write what it's for. A deadline, a trip, a person's birthday. One is enough.
+Then leave the other 364 alone. They don't need a plan yet.
+
+On Friday the page empties and starts again with a single dot in the first row, which I find weirdly comforting.
+
+If your year doesn't start in January, it can begin in a different month. Set it to September and you get a school year, twelve rows from September to August, so the end of the page is the end of the summer.
+
+It works on paper too. Draw twelve rows, put in the days, and fill in one dot each night before you turn the light off. If you want to go further, use a second colour for the days you read, trained or wrote. By spring you'll have a picture of your habits that nobody had to design.
+
+There are about two and a half days of 2026 left. You don't have to fix the year in them. You could read a few pages, answer one message you've been putting off, and go for a walk in the cold.
+
+The template is called Libellus and I built it for people who read a lot and also have a life to run. The home page holds tonight's pages, today's few tasks, what's coming up and a journal entry for the day. Behind it there's a library where each book keeps its own progress bar, a list of deadlines that count themselves down, and a Sunday review. There's a whole grimoire in there too, with a tarot log, 78 cards and a moon widget, which you can use or quietly ignore. It lives in your own Notion once you duplicate it, in dark or in light, and there's no subscription to me. Search “Libellus” on Etsy and you'll find it.
+
+Which month of 2026 would you keep?
+
+#2027planner #yearinreview #notiontemplate #newyearreset #notionaesthetic

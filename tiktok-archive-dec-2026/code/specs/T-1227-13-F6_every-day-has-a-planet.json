@@ -1,0 +1,113 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.012,
+ "vignette": 0.08,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/n13.mp4",
+   "video": true,
+   "dur": 8.6,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.61,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 1.5,
+   "text": "every day belongs\nto a planet",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 1.5,
+   "t1": 2.3,
+   "text": "Sunday · the Sun",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 2.3,
+   "t1": 3.1,
+   "text": "Monday · the Moon",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 3.1,
+   "t1": 3.9,
+   "text": "Tuesday · Mars",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 3.9,
+   "t1": 4.7,
+   "text": "Wednesday · Mercury",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 4.7,
+   "t1": 5.5,
+   "text": "Thursday · Jupiter",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 5.5,
+   "t1": 6.3,
+   "text": "Friday · Venus",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.3,
+   "t1": 7.1,
+   "text": "Saturday · Saturn",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 7.1,
+   "t1": 8.2,
+   "text": "and so does every hour",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 7.25,
+   "t1": 8.2,
+   "text": "search “Libellus” on Etsy",
+   "style": "ctaL",
+   "y": 0.245,
+   "fade": 0.15,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

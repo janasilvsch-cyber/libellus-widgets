@@ -1,0 +1,21 @@
+moon calendar 2027: every new moon and full moon of the year with its sign, plus the eclipses and the eight sabbats. Save it now and you won't have to look one up until 2028. All dates are Eastern time, so if you're in Europe, Asia or Australia, check whether yours falls a day later.
+
+New moons: 7 January in Capricorn, 6 February in Aquarius, 8 March in Pisces, 6 April in Aries, 6 May in Taurus, 4 June in Gemini, 3 July in Cancer, 2 August in Leo, 31 August in Virgo, 29 September in Libra, 29 October in Scorpio, 27 November in Sagittarius, 27 December in Capricorn.
+
+Full moons: 22 January in Leo, 20 February in Virgo, 22 March in Libra, 20 April in Scorpio, 20 May in Scorpio, 18 June in Sagittarius, 18 July in Capricorn, 17 August in Aquarius, 15 September in Pisces, 15 October in Aries, 13 November in Taurus, 13 December in Gemini.
+
+Two small oddities in there. August has two new moons, on the 2nd and the 31st. And Scorpio gets two full moons in a row, in April and in May, because the first lands at the very start of the sign and the second at the very end.
+
+The eclipses: solar on 6 February and on 2 August. The August one is total, and its path crosses southern Spain, North Africa and the Arabian Peninsula. Three of the full moons, in February, July and August, are penumbral eclipses, which only dim the Moon slightly. Never look at the Sun during a solar eclipse without proper eclipse glasses.
+
+The sabbats, for the northern hemisphere: Imbolc 1 February, Ostara 20 March, Beltane 1 May, Litha 21 June, Lughnasadh 1 August, Mabon 23 September, Samhain 31 October, Yule 21 December. Some traditions keep a few of these a day either side.
+
+A simple way to use the list: put the new moons in your calendar as evenings to begin something, and the full moons as evenings to look at it. Two short notes a month, and by December you'll have a year you can read back.
+
+The last page of the carousel is Mensis, the calendar widget these dates come from. It draws every night of 2027 with its actual phase and rings the eclipses.
+
+If you want the page this comes from, it's Libellus, a Notion template I made. One half is a grimoire: a reading log with a Moon column that fills in from the date, all 78 cards with Pamela Colman Smith's 1909 art and the upright and reversed keywords, eleven spreads with every position written out, a natal chart page and a transit log. The other half runs the ordinary week: a menu of tasks, a page tracker for whatever you're reading, a journal and a Sunday review. Sixteen live widgets sit on top, and each one comes in a dark version and a parchment one. It's yours after you duplicate it, in your own Notion, with no subscription to me. It's on Etsy: type “Libellus” in the search bar.
+
+Which full moon is closest to your birthday?
+
+#mooncalendar2027 #fullmoon2027 #newmoon2027 #wheeloftheyear #witchtok

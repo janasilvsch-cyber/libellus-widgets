@@ -1,0 +1,33 @@
+# Hermes Capture Rig: Libellus v1.3 shot list (demo workspace "Libellus Content Studio").
+# Published site: bevel-harrier-f06.notion.site. Reseeded for Tue Dec 22 2026.
+version: v1.3
+defaults:
+  viewport: [1080, 1920]
+  dpr: 2
+  themes: [dark, light]
+  settle_ms: 2500
+  timezone: America/Toronto
+shots:
+  - {id: dash-full, url: "https://bevel-harrier-f06.notion.site/Libellus-8dc44d7ab53583e2806b017d668886ca", mode: fullpage}
+  - {id: readings-log, url: "https://bevel-harrier-f06.notion.site/10044d7ab53582b79b8f016b1422ddeb", mode: fullpage}
+  - {id: fullmoon-reading, url: "https://bevel-harrier-f06.notion.site/43e44d7ab5358183825be903695c6eba", mode: fullpage}
+  - {id: spread-fullmoon, url: "https://bevel-harrier-f06.notion.site/b4144d7ab5358263816f8148d7ae3fb6", mode: fullpage}
+  - {id: spread-celtic, url: "https://bevel-harrier-f06.notion.site/Where-is-my-practice-heading-this-winter-43b44d7ab53581a48919dc53faafea78", mode: fullpage}
+  - {id: grimoire, url: "https://bevel-harrier-f06.notion.site/Grimoire-6cf44d7ab53583f4942b81c574cc4b35", mode: fullpage}
+  - {id: chart, url: "https://bevel-harrier-f06.notion.site/64044d7ab5358379bba3817ef46c0b71?v=76044d7ab53583c4b15788445dfe58a5", mode: fullpage}
+  - {id: transits, url: "https://bevel-harrier-f06.notion.site/7b844d7ab5358230abfe81c9cd0ecfa8?v=0e744d7ab53583ecbb0a089614cd5c52", mode: fullpage}
+  - {id: spiritual-work, url: "https://bevel-harrier-f06.notion.site/Spiritual-Work-11b44d7ab5358297af6c012404fadfa2", mode: fullpage}
+  - {id: library, url: "https://bevel-harrier-f06.notion.site/58d44d7ab53583dab57c87e65e7b662d", mode: fullpage}
+  - id: tarot-db
+    url: https://bevel-harrier-f06.notion.site/2d144d7ab5358286bf85017b2869bf98?v=7b444d7ab53582338f3008341c1a3b53
+    steps:
+      - capture: grid
+      - goto: https://bevel-harrier-f06.notion.site/51e44d7ab535824ba8ee01bb47055354
+      - capture: card-open
+  - id: grimoire-cards
+    url: https://bevel-harrier-f06.notion.site/Grimoire-6cf44d7ab53583f4942b81c574cc4b35
+    steps:
+      - scroll_to: "text=Recurring cards"
+      - capture: speculum
+      - scroll_by: 1100
+      - capture: gallery

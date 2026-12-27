@@ -1,0 +1,24 @@
+my Notion reading tracker, before vs after. Swipe for the pages, and here's the long version.
+
+Before: "I'm about halfway through." I never really knew where I was in a book. After: every book has a total and a page I'm on, so Notion can say 66%, with 95 pages to the end. A number like that changes how a book feels. Ninety-five pages is a weekend. "Somewhere in the middle" is a book you quietly stop reading.
+
+Before: reading when I felt like it. After: a floor of eight pages, every day. Eight is small on purpose. You can do it on a bad day, on a train, or ten minutes before you sleep. There's a second number underneath it, a stretch of 25 pages, for the evenings when you don't want to stop. The floor is what counts. The stretch is a bonus.
+
+Before: one more chapter at two in the morning. After: reading until the candle burns down. That's Candela, a reading timer that looks like a candle. You light it, it gets shorter while you read, and when it's gone you're finished. I like it better than a ringing phone, because you can see how much evening is left without checking a clock.
+
+Before: deadlines I found out about late. After: one list called Coming up, where each date is written as days left. 12 days, 16 days, 44 days. You type the due date once and the countdown looks after itself.
+
+If you'd like to build a tracker like this yourself, these are the parts that matter:
+One database for books, with total pages, current page and a status.
+One formula that divides one by the other and draws the bar.
+One place to write down tonight's pages, so the current page moves without extra admin.
+A daily minimum you could clear on your worst day.
+Skip the star ratings, the genre tags and the forty properties at first. You can add them when you miss them. Most reading trackers die because filling them in takes longer than reading.
+
+The question I'd ask of any tracker is whether it tells you what to do tonight. A shelf of finished covers is lovely to look at, but it won't get you back into the book you left at page 183.
+
+The template is called Libellus and I built it for people who read a lot and also have a life to run. The home page holds tonight's pages, today's few tasks, what's coming up and a journal entry for the day. Behind it there's a library where each book keeps its own progress bar, a list of deadlines that count themselves down, and a Sunday review. There's a whole grimoire in there too, with a tarot log, 78 cards and a moon widget, which you can use or quietly ignore. It lives in your own Notion once you duplicate it, in dark or in light, and there's no subscription to me. It's on Etsy: type “Libellus” in the search bar.
+
+What are you reading right now, and how many pages are left? Tell me the number.
+
+#notionreadingtracker #readingtracker #booktok #notiontemplate #darkacademia

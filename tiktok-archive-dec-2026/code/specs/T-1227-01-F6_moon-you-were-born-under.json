@@ -1,0 +1,68 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.028,
+ "vignette": 0.18,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/n01.mp4",
+   "video": true,
+   "dur": 8.8,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.6,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 1.9,
+   "text": "what moon were you\nborn under?",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 1.9,
+   "t1": 3.35,
+   "text": "14 July 2001",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 3.35,
+   "t1": 4.8,
+   "text": "8 November 2003",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 4.8,
+   "t1": 6.25,
+   "text": "22 March 2004",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.25,
+   "t1": 8.4,
+   "text": "comment a date.\nI’ll tell you its moon.",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

@@ -1,0 +1,77 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.012,
+ "vignette": 0.08,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/n09.mp4",
+   "video": true,
+   "dur": 8.7,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.61,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 1.5,
+   "text": "the sky of January,\nday by day",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 1.5,
+   "t1": 3.05,
+   "text": "7 Jan · new moon\nin Capricorn",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 3.05,
+   "t1": 4.75,
+   "text": "10 Jan · Mars\nturns retrograde",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 4.75,
+   "t1": 6.8,
+   "text": "22 Jan · full moon\nin Leo",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.8,
+   "t1": 8.299999999999999,
+   "text": "your sky, every day",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.95,
+   "t1": 8.299999999999999,
+   "text": "search “Libellus” on Etsy",
+   "style": "ctaL",
+   "y": 0.245,
+   "fade": 0.15,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

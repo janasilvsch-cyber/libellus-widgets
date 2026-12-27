@@ -1,0 +1,107 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.028,
+ "vignette": 0.22,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/caelum.mp4",
+   "video": true,
+   "dur": 2.7,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.565,
+   "trans": "cut",
+   "tdur": 0
+  },
+  {
+   "src": "clips/horae.mp4",
+   "video": true,
+   "dur": 1.6,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.565,
+   "trans": "cut",
+   "tdur": 0
+  },
+  {
+   "src": "clips/rota.mp4",
+   "video": true,
+   "dur": 1.5,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.565,
+   "trans": "cut",
+   "tdur": 0
+  },
+  {
+   "src": "clips/retro.mp4",
+   "video": true,
+   "dur": 2.4,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.565,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 1.1,
+   "text": "4 things my Notion\ndoes on its own",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 1.15,
+   "t1": 2.7,
+   "text": "1 · draws\ntoday’s sky",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 2.7,
+   "t1": 4.3,
+   "text": "2 · tells the\nplanetary hour",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 4.3,
+   "t1": 5.8,
+   "text": "3 · counts down\nto Imbolc",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 5.8,
+   "t1": 7.75,
+   "text": "4 · watches retrogrades",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.3,
+   "t1": 7.75,
+   "text": "search “Libellus” on Etsy",
+   "style": "cta",
+   "y": 0.2,
+   "fade": 0.18,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

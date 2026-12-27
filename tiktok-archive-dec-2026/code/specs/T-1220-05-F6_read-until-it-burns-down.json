@@ -1,0 +1,50 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.028,
+ "vignette": 0.22,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/candle.mp4",
+   "video": true,
+   "dur": 8.8,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.56,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 5.95,
+   "text": "light it. read until\nit burns down.",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.350000000000001,
+   "text": "a candle inside my Notion",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 6.15,
+   "t1": 8.350000000000001,
+   "text": "Libellus · link in bio",
+   "style": "cta",
+   "y": 0.2,
+   "fade": 0.18,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

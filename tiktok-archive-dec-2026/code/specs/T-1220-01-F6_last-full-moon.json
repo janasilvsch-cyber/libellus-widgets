@@ -1,0 +1,59 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.028,
+ "vignette": 0.22,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/luna.mp4",
+   "video": true,
+   "dur": 8.8,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.535,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 2.35,
+   "text": "tonight is the last\nfull moon of 2026",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 2.4,
+   "t1": 6.3,
+   "text": "fifteen nights,\nfrom dark to full",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 6.35,
+   "t1": 8.350000000000001,
+   "text": "Full Moon · 8:28 pm ET",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 6.5,
+   "t1": 8.350000000000001,
+   "text": "Libellus · link in bio",
+   "style": "cta",
+   "y": 0.2,
+   "fade": 0.18,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}
