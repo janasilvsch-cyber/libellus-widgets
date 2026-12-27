@@ -1,0 +1,59 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.012,
+ "vignette": 0.08,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/n03.mp4",
+   "video": true,
+   "dur": 8.7,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.6,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 1.7,
+   "text": "2 days left\nin 2026",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 1.7,
+   "t1": 6.7,
+   "text": "every day of the year,\ndrawn as a dot",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.7,
+   "t1": 8.299999999999999,
+   "text": "tomorrow it moves by one",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.8500000000000005,
+   "t1": 8.299999999999999,
+   "text": "search “Libellus” on Etsy",
+   "style": "ctaL",
+   "y": 0.245,
+   "fade": 0.15,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

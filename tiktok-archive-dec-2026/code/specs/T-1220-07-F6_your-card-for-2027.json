@@ -1,0 +1,59 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.028,
+ "vignette": 0.22,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/anni.mp4",
+   "video": true,
+   "dur": 8.55,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.565,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 4.35,
+   "text": "your tarot card\nfor 2027",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 4.4,
+   "t1": 6.7,
+   "text": "your birth month,\nyour day, the year",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 6.75,
+   "t1": 8.100000000000001,
+   "text": "which one is yours?",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 6.9,
+   "t1": 8.100000000000001,
+   "text": "search “Libellus” on Etsy",
+   "style": "cta",
+   "y": 0.2,
+   "fade": 0.18,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

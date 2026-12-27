@@ -1,0 +1,68 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.028,
+ "vignette": 0.22,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/sigil.mp4",
+   "video": true,
+   "dur": 8.6,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.565,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 1.9,
+   "text": "one sentence.\nthree planets.",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 1.95,
+   "t1": 3.6,
+   "text": "on Jupiter’s square",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 3.65,
+   "t1": 6.05,
+   "text": "on Mars’s square",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 6.1,
+   "t1": 8.15,
+   "text": "type yours, watch it draw",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 6.25,
+   "t1": 8.15,
+   "text": "search “Libellus” on Etsy",
+   "style": "cta",
+   "y": 0.2,
+   "fade": 0.18,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

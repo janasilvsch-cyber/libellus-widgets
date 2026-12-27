@@ -1,0 +1,79 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.028,
+ "vignette": 0.22,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/mensis_year.mp4",
+   "video": true,
+   "dur": 4.4,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.535,
+   "trans": "cut",
+   "tdur": 0
+  },
+  {
+   "src": "clips/mensis_jan.mp4",
+   "video": true,
+   "dur": 2.0,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.585,
+   "trans": "cut",
+   "tdur": 0
+  },
+  {
+   "src": "clips/mensis_aug.mp4",
+   "video": true,
+   "dur": 2.4,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.585,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 4.4,
+   "text": "every moon of 2027\non one page",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 4.4,
+   "t1": 6.4,
+   "text": "January: full moon\nin Leo, the 22nd",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.4,
+   "t1": 8.350000000000001,
+   "text": "2 Aug · total solar eclipse",
+   "style": "hook",
+   "y": 0.15,
+   "fade": 0.18,
+   "scrim": 0
+  },
+  {
+   "t0": 6.550000000000001,
+   "t1": 8.350000000000001,
+   "text": "search “Libellus” on Etsy",
+   "style": "cta",
+   "y": 0.2,
+   "fade": 0.18,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

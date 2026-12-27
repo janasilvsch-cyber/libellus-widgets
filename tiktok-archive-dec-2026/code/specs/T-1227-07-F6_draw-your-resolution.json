@@ -1,0 +1,77 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.012,
+ "vignette": 0.08,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "clips/n07.mp4",
+   "video": true,
+   "dur": 8.7,
+   "vstart": 0,
+   "vwidth": 1.0,
+   "vy": 0.61,
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 1.1,
+   "text": "don’t write resolutions.\ndraw one.",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 1.1,
+   "t1": 2.4,
+   "text": "type one sentence",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 2.4,
+   "t1": 4.55,
+   "text": "on Jupiter’s square",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 4.55,
+   "t1": 6.65,
+   "text": "on Mars’s square",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.65,
+   "t1": 8.299999999999999,
+   "text": "on Saturn’s square",
+   "style": "hookL",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 6.800000000000001,
+   "t1": 8.299999999999999,
+   "text": "search “Libellus” on Etsy",
+   "style": "ctaL",
+   "y": 0.245,
+   "fade": 0.15,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}

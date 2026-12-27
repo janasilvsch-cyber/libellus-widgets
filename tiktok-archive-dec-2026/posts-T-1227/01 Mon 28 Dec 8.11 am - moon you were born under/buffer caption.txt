@@ -1,0 +1,25 @@
+what moon were you born under? Moon phase by birthday, going back as far as you like.
+
+Comment a date and I'll tell you its moon: the phase, how much of it was lit, and the sign it was in. Your birthday, your sister's, the night you moved out, the day you met somebody. Day, month and year is all I need. If you were born close to midnight, or on a day when the Moon changed sign, add the time and the city and I can be more exact.
+
+What you're watching is Luna, the moon widget in Libellus, wound back through the years. 14 July 2001 was a waning crescent in Taurus, 37% lit. 8 November 2003 was a full moon, also in Taurus. 22 March 2004 was the thinnest waxing crescent in Aries, only 5% lit. Then it comes home to tonight, which is a waning gibbous on its way to the last quarter on Wednesday.
+
+A quick guide to the eight phases, if you've never looked yours up:
+New moon: the Moon sits between us and the Sun, and you can't see it.
+Waxing crescent: a thin curve, growing.
+First quarter: exactly half lit, about a week after new.
+Waxing gibbous: more than half, still growing.
+Full moon: the whole face.
+Waning gibbous: just past full, shrinking.
+Last quarter: half again, the other half.
+Waning crescent: the last sliver before new.
+
+Your natal moon has two parts, and people mix them up. The sign is where the Moon was in the zodiac, and it changes about every two and a half days. The phase is the angle between the Moon and the Sun, and one full round takes 29 and a half days. So two people can share a Taurus moon and have been born under completely different skies. Astrologers read the sign as how you feel and what settles you, and the phase as something closer to your pace.
+
+Day to day, Luna shows tonight's moon, how much of it is lit, the sign it's in and the dates of the next four phases. The positions are worked out by an astronomy library inside the widget, so it isn't a picture of a moon on a loop.
+
+It's from Libellus, a Notion template I made: half grimoire, half planner, with sixteen live widgets. Search “Libellus” on Etsy and you'll find it.
+
+Now, dates please.
+
+#moonphase #birthmoon #moonsign #astrologytok #witchtok

@@ -1,0 +1,124 @@
+{
+ "fps": 30,
+ "grade": "none",
+ "grain": 0.028,
+ "vignette": 0.3,
+ "flicker": 0,
+ "shots": [
+  {
+   "src": "still_bg/W27.jpg",
+   "dur": 2.0,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1,
+    1.05
+   ],
+   "fit": "fill",
+   "trans": "cut",
+   "tdur": 0,
+   "grade": "candle"
+  },
+  {
+   "src": "still_bg/ritual.png",
+   "dur": 1.9,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1,
+    1.05
+   ],
+   "fit": "fill",
+   "trans": "cut",
+   "tdur": 0
+  },
+  {
+   "src": "still_bg/W20.jpg",
+   "dur": 1.8,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1,
+    1.05
+   ],
+   "fit": "fill",
+   "trans": "cut",
+   "tdur": 0,
+   "grade": "candle"
+  },
+  {
+   "src": "still_bg/floor.png",
+   "dur": 2.8,
+   "move": "push",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1,
+    1.05
+   ],
+   "fit": "fill",
+   "trans": "cut",
+   "tdur": 0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0,
+   "t1": 2.0,
+   "text": "“I’ll read more\nin 2027”",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0,
+   "scrim": 0
+  },
+  {
+   "t0": 2.0,
+   "t1": 3.9,
+   "text": "how many pages,\non your worst day?",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 3.9,
+   "t1": 5.7,
+   "text": "8 a day is 2,920\npages a year",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 5.7,
+   "t1": 8.1,
+   "text": "the page counts\nthem down",
+   "style": "hook",
+   "y": 0.2,
+   "fade": 0.1,
+   "scrim": 0
+  },
+  {
+   "t0": 5.8500000000000005,
+   "t1": 8.1,
+   "text": "search “Libellus” on Etsy",
+   "style": "cta",
+   "y": 0.272,
+   "fade": 0.15,
+   "scrim": 0
+  }
+ ],
+ "label": false,
+ "loop": true
+}
